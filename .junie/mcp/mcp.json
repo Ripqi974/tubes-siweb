@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "/Users/dwisaputra/Library/Application Support/Herd/bin/php84",
+            "args": [
+                "/Users/dwisaputra/Documents/Herd/cafe-company-profile/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
