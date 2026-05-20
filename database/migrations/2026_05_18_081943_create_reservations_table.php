@@ -9,34 +9,36 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-public function up(): void
-{
-    Schema::create('reservations', function (Blueprint $table) {
+    public function up(): void
+    {
+        Schema::create('reservasis', function (Blueprint $table) {
 
-        $table->id();
+            $table->id();
 
-        $table->string('name');
+            $table->string('name');
 
-        $table->string('phone');
+            $table->string('phone');
 
-        $table->date('date');
+            $table->integer('total_people');
 
-        $table->time('time');
+            $table->date('reservation_date');
 
-        $table->integer('total_people');
+            $table->time('reservation_time');
 
-        $table->text('notes')->nullable();
+            $table->text('notes')->nullable();
 
-        $table->timestamps();
+            $table->string('status')->default('pending');
 
-    });
-}
+            $table->timestamps();
+
+        });
+    }
 
     /**
      * Reverse the migrations.
      */
     public function down(): void
     {
-        Schema::dropIfExists('reservations');
+        Schema::dropIfExists('reservasis');
     }
 };

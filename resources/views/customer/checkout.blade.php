@@ -2,177 +2,149 @@
 
 @section('content')
 
-<!-- Header -->
-<section class="bg-orange-500 py-20">
-
-    <div class="container mx-auto px-6 text-center text-white">
-
-        <h1 class="text-5xl font-bold mb-4">
-            Checkout
-        </h1>
-
-        <p class="text-xl">
-            Selesaikan pembayaran pesanan Anda
-        </p>
-
-    </div>
-
-</section>
-
-<!-- Checkout Form -->
 <section class="py-20 bg-gray-100 min-h-screen">
 
     <div class="container mx-auto px-6">
 
-        <div class="grid lg:grid-cols-2 gap-10">
+        <h1 class="text-5xl font-bold text-gray-800 mb-10">
 
-            <!-- Left -->
-            <div class="bg-white rounded-2xl shadow-lg p-10">
+            Checkout
 
-                <h2 class="text-3xl font-bold text-gray-800 mb-8">
+        </h1>
 
-                    Customer Information
+        <div class="grid md:grid-cols-2 gap-10">
 
-                </h2>
+            <!-- Form -->
+            <div class="bg-white p-10 rounded-3xl shadow-xl">
 
-                <form class="space-y-6">
+                <form action="/checkout" method="POST">
 
-                    <!-- Name -->
-                    <div>
+                    @csrf
 
-                        <label class="block mb-2 font-semibold text-gray-700">
-                            Full Name
+                    <div class="mb-6">
+
+                        <label class="block mb-3 font-semibold">
+                            Customer Name
                         </label>
 
                         <input type="text"
-                            class="w-full border border-gray-300 rounded-lg px-5 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500"
-                            placeholder="Enter your name">
+                            name="customer_name"
+                            class="w-full border rounded-xl px-5 py-4">
 
                     </div>
 
-                    <!-- Phone -->
-                    <div>
+                    <div class="mb-6">
 
-                        <label class="block mb-2 font-semibold text-gray-700">
-                            Phone Number
+                        <label class="block mb-3 font-semibold">
+                            Phone
                         </label>
 
                         <input type="text"
-                            class="w-full border border-gray-300 rounded-lg px-5 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500"
-                            placeholder="Enter phone number">
+                            name="phone"
+                            class="w-full border rounded-xl px-5 py-4">
 
                     </div>
 
-                    <!-- Table Number -->
-                    <div>
+                    <div class="mb-6">
 
-                        <label class="block mb-2 font-semibold text-gray-700">
+                        <label class="block mb-3 font-semibold">
                             Table Number
                         </label>
 
                         <input type="text"
-                            class="w-full border border-gray-300 rounded-lg px-5 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500"
-                            placeholder="Scan / Input table number">
+                            name="table_number"
+                            class="w-full border rounded-xl px-5 py-4">
 
                     </div>
 
-                    <!-- Payment -->
-                    <div>
+                    <div class="mb-10">
 
-                        <label class="block mb-2 font-semibold text-gray-700">
+                        <label class="block mb-3 font-semibold">
                             Payment Method
                         </label>
 
-                        <select
-                            class="w-full border border-gray-300 rounded-lg px-5 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        <select name="payment_method"
+                            class="w-full border rounded-xl px-5 py-4">
 
-                            <option>Cash</option>
-                            <option>QRIS</option>
-                            <option>Debit Card</option>
+                            <option value="Cash">
+                                Cash
+                            </option>
+
+                            <option value="QRIS">
+                                QRIS
+                            </option>
 
                         </select>
 
                     </div>
 
+                    <button
+                        class="w-full bg-orange-500 hover:bg-orange-600 text-white py-5 rounded-xl text-xl">
+
+                        Place Order
+
+                    </button>
+
                 </form>
 
             </div>
 
-            <!-- Right -->
-            <div class="bg-white rounded-2xl shadow-lg p-10">
+            <!-- Summary -->
+            <div class="bg-white p-10 rounded-3xl shadow-xl">
 
-                <h2 class="text-3xl font-bold text-gray-800 mb-8">
+                <h2 class="text-3xl font-bold mb-8">
 
                     Order Summary
 
                 </h2>
 
-                <div class="space-y-6">
+                @php
+                    $total = 0;
+                @endphp
 
-                    <!-- Item -->
-                    <div class="flex justify-between">
+                @foreach($cart->items as $item)
+
+                    @php
+                        $subtotal = $item->menu->price * $item->quantity;
+                        $total += $subtotal;
+                    @endphp
+
+                    <div class="flex justify-between border-b py-5">
 
                         <div>
 
-                            <h3 class="font-bold text-lg">
-                                Cappuccino
+                            <h3 class="font-bold text-xl">
+
+                                {{ $item->menu->name }}
+
                             </h3>
 
                             <p class="text-gray-500">
-                                Qty : 1
+
+                                Qty: {{ $item->quantity }}
+
                             </p>
 
                         </div>
 
-                        <span class="font-bold">
-                            Rp 25.000
-                        </span>
+                        <h3 class="font-bold text-orange-500">
+
+                            Rp {{ number_format($subtotal) }}
+
+                        </h3>
 
                     </div>
 
-                    <!-- Item -->
-                    <div class="flex justify-between">
+                @endforeach
 
-                        <div>
+                <div class="mt-10">
 
-                            <h3 class="font-bold text-lg">
-                                Beef Burger
-                            </h3>
+                    <h2 class="text-4xl font-bold text-right">
 
-                            <p class="text-gray-500">
-                                Qty : 2
-                            </p>
+                        Total:
+                        Rp {{ number_format($total) }}
 
-                        </div>
-
-                        <span class="font-bold">
-                            Rp 70.000
-                        </span>
-
-                    </div>
-
-                    <hr>
-
-                    <!-- Total -->
-                    <div class="flex justify-between text-2xl font-bold">
-
-                        <span>
-                            Total
-                        </span>
-
-                        <span class="text-orange-500">
-                            Rp 100.000
-                        </span>
-
-                    </div>
-
-                    <!-- Button -->
-                    <button
-                        class="w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-xl text-lg font-semibold transition">
-
-                        Pay Now
-
-                    </button>
+                    </h2>
 
                 </div>
 

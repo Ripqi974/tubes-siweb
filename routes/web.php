@@ -34,6 +34,8 @@ Route::get('/checkout', [CheckoutController::class, 'index']);
 
 Route::get('/reservasi', [ReservasiController::class, 'index']);
 
+Route::post('/reservasi', [ReservasiController::class, 'store']);
+
 Route::get('/response', [ResponseController::class, 'index']);
 
 Route::get('/promo', [PromoController::class, 'index']);

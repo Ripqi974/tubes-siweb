@@ -2,119 +2,122 @@
 
 @section('content')
 
-<!-- Header -->
-<section class="bg-orange-500 py-20">
-
-    <div class="container mx-auto px-6 text-center text-white">
-
-        <h1 class="text-5xl font-bold mb-4">
-            Table Reservation
-        </h1>
-
-        <p class="text-xl">
-            Reservasi tempat terbaik untuk pengalaman nongkrong Anda
-        </p>
-
-    </div>
-
-</section>
-
-<!-- Reservation Form -->
 <section class="py-20 bg-gray-100 min-h-screen">
 
     <div class="container mx-auto px-6">
 
-        <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-10">
+        <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-xl p-10">
 
-            <h2 class="text-4xl font-bold text-gray-800 mb-10 text-center">
+            <h1 class="text-5xl font-bold text-gray-800 mb-10 text-center">
 
-                Reservation Form
+                Table Reservation
 
-            </h2>
+            </h1>
 
-            <form class="space-y-8">
+            @if(session('success'))
 
-                <!-- Name -->
-                <div>
+                <div class="bg-green-100 text-green-700 p-5 rounded-xl mb-8">
 
-                    <label class="block mb-3 text-lg font-semibold text-gray-700">
+                    {{ session('success') }}
+
+                </div>
+
+            @endif
+
+            <form action="/reservasi"
+                method="POST">
+
+                @csrf
+
+                <div class="mb-6">
+
+                    <label class="block mb-3 font-semibold">
+
                         Full Name
+
                     </label>
 
                     <input type="text"
-                        placeholder="Enter your name"
-                        class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        name="name"
+                        class="w-full border rounded-xl px-5 py-4">
 
                 </div>
 
-                <!-- Phone -->
-                <div>
+                <div class="mb-6">
 
-                    <label class="block mb-3 text-lg font-semibold text-gray-700">
+                    <label class="block mb-3 font-semibold">
+
                         Phone Number
+
                     </label>
 
                     <input type="text"
-                        placeholder="Enter your phone number"
-                        class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        name="phone"
+                        class="w-full border rounded-xl px-5 py-4">
 
                 </div>
 
-                <!-- Date -->
-                <div>
+                <div class="mb-6">
 
-                    <label class="block mb-3 text-lg font-semibold text-gray-700">
-                        Reservation Date
-                    </label>
+                    <label class="block mb-3 font-semibold">
 
-                    <input type="date"
-                        class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-orange-500">
-
-                </div>
-
-                <!-- Time -->
-                <div>
-
-                    <label class="block mb-3 text-lg font-semibold text-gray-700">
-                        Reservation Time
-                    </label>
-
-                    <input type="time"
-                        class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-orange-500">
-
-                </div>
-
-                <!-- People -->
-                <div>
-
-                    <label class="block mb-3 text-lg font-semibold text-gray-700">
                         Total People
+
                     </label>
 
                     <input type="number"
-                        placeholder="Total people"
-                        class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        name="total_people"
+                        class="w-full border rounded-xl px-5 py-4">
 
                 </div>
 
-                <!-- Notes -->
-                <div>
+                <div class="mb-6">
 
-                    <label class="block mb-3 text-lg font-semibold text-gray-700">
-                        Notes
+                    <label class="block mb-3 font-semibold">
+
+                        Reservation Date
+
                     </label>
 
-                    <textarea rows="5"
-                        placeholder="Additional notes..."
-                        class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                    <input type="date"
+                        name="reservation_date"
+                        class="w-full border rounded-xl px-5 py-4">
 
                 </div>
 
-                <!-- Button -->
-                <button
-                    class="w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-xl text-xl font-semibold transition">
+                <div class="mb-6">
 
-                    Reserve Now
+                    <label class="block mb-3 font-semibold">
+
+                        Reservation Time
+
+                    </label>
+
+                    <input type="time"
+                        name="reservation_time"
+                        class="w-full border rounded-xl px-5 py-4">
+
+                </div>
+
+                <div class="mb-10">
+
+                    <label class="block mb-3 font-semibold">
+
+                        Notes
+
+                    </label>
+
+                    <textarea
+                        name="notes"
+                        rows="5"
+                        class="w-full border rounded-xl px-5 py-4"></textarea>
+
+                </div>
+
+                <button
+                    class="w-full bg-orange-500 hover:bg-orange-600 text-white py-5 rounded-xl text-xl">
+
+                    Reserve Table
 
                 </button>
 
