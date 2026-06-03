@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Order extends Model
 {
     protected $fillable = [
+
         'customer_name',
         'phone',
         'table_number',
@@ -15,8 +16,10 @@ class Order extends Model
         'status'
     ];
 
-    public function orderItems()
+    public function items()
     {
-        return $this->hasMany(OrderItem::class);
+        return $this->hasMany(
+            OrderItem::class
+        );
     }
 }

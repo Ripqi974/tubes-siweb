@@ -6,31 +6,26 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-public function up(): void
-{
-    Schema::create('stores', function (Blueprint $table) {
+    public function up(): void
+    {
+        Schema::create('stores', function (Blueprint $table) {
 
-        $table->id();
+            $table->id();
 
-        $table->string('name');
+            $table->string('store_name');
 
-        $table->string('address');
+            $table->string('address');
 
-        $table->string('open_hour');
+            $table->string('phone');
 
-        $table->string('image')->nullable();
+            $table->string('open_hour');
 
-        $table->timestamps();
+            $table->string('maps_link');
 
-    });
-}
+            $table->timestamps();
+        });
+    }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('stores');

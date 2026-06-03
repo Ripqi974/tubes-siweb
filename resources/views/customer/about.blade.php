@@ -2,110 +2,53 @@
 
 @section('content')
 
-<!-- Hero -->
-<section class="bg-orange-500 py-24">
+<section class="py-20">
 
-    <div class="container mx-auto px-6 text-center text-white">
+    <div class="container mx-auto">
 
-        <h1 class="text-6xl font-bold mb-6">
-            About CafeMeet
-        </h1>
+        <div class="grid md:grid-cols-2 gap-10 items-center">
 
-        <p class="text-xl max-w-3xl mx-auto leading-relaxed">
+            <div>
 
-            CafeMeet adalah cafe modern yang menghadirkan pengalaman nongkrong terbaik
-            dengan suasana nyaman, makanan premium, dan pelayanan berkualitas.
+                @if($about && $about->image)
 
-        </p>
+                <img
+                    src="{{ asset('storage/'.$about->image) }}"
+                    class="rounded-3xl">
 
-    </div>
-
-</section>
-
-<!-- About Content -->
-<section class="py-24 bg-white">
-
-    <div class="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
-
-        <!-- Image -->
-        <div>
-
-            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24"
-                class="rounded-3xl shadow-2xl w-full">
-
-        </div>
-
-        <!-- Text -->
-        <div>
-
-            <h2 class="text-5xl font-bold text-gray-800 mb-8">
-
-                Best Place To Relax
-
-            </h2>
-
-            <p class="text-gray-600 text-lg leading-relaxed mb-6">
-
-                CafeMeet hadir untuk memberikan tempat terbaik bagi pelanggan
-                yang ingin menikmati kopi premium, makanan lezat, serta suasana nyaman.
-
-            </p>
-
-            <p class="text-gray-600 text-lg leading-relaxed mb-10">
-
-                Dengan desain modern dan pelayanan profesional,
-                CafeMeet menjadi pilihan favorit untuk bekerja,
-                meeting, maupun berkumpul bersama teman dan keluarga.
-
-            </p>
-
-            <button
-                class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl text-lg font-semibold transition">
-
-                Visit Now
-
-            </button>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- Vision Mission -->
-<section class="py-24 bg-gray-100">
-
-    <div class="container mx-auto px-6">
-
-        <div class="grid md:grid-cols-2 gap-10">
-
-            <!-- Vision -->
-            <div class="bg-white rounded-3xl p-10 shadow-xl">
-
-                <h2 class="text-4xl font-bold text-orange-500 mb-6">
-                    Vision
-                </h2>
-
-                <p class="text-gray-600 text-lg leading-relaxed">
-
-                    Menjadi cafe terbaik dengan pengalaman pelanggan yang nyaman,
-                    modern, dan berkualitas premium.
-
-                </p>
+                @endif
 
             </div>
 
-            <!-- Mission -->
-            <div class="bg-white rounded-3xl p-10 shadow-xl">
+            <div>
 
-                <h2 class="text-4xl font-bold text-orange-500 mb-6">
-                    Mission
-                </h2>
+                <h1 class="text-5xl font-bold mb-6">
 
-                <p class="text-gray-600 text-lg leading-relaxed">
+                    {{ $about->cafe_name ?? 'CafeMeet' }}
 
-                    Memberikan pelayanan terbaik, menu berkualitas,
-                    dan suasana cafe yang nyaman untuk seluruh pelanggan.
+                </h1>
+
+                <p class="text-lg mb-6">
+
+                    {{ $about->description ?? '-' }}
+
+                </p>
+
+                <p>
+
+                    📍 {{ $about->address ?? '-' }}
+
+                </p>
+
+                <p>
+
+                    ☎ {{ $about->phone ?? '-' }}
+
+                </p>
+
+                <p>
+
+                    ✉ {{ $about->email ?? '-' }}
 
                 </p>
 

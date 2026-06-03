@@ -2,122 +2,59 @@
 
 @section('content')
 
-<!-- Header -->
-<section class="bg-orange-500 py-20">
-
-    <div class="container mx-auto px-6 text-center text-white">
-
-        <h1 class="text-5xl font-bold mb-4">
-            Special Promo
-        </h1>
-
-        <p class="text-xl">
-            Nikmati berbagai promo menarik dari CafeMeet
-        </p>
-
-    </div>
-
-</section>
-
-<!-- Promo Section -->
-<section class="py-20 bg-gray-100 min-h-screen">
+<section class="py-20 bg-gray-100">
 
     <div class="container mx-auto px-6">
 
-        <div class="grid md:grid-cols-3 gap-10">
+        <h1 class="text-5xl font-bold text-center mb-16">
 
-            <!-- Promo Card 1 -->
-            <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition">
+            Promo Terbaru
 
-                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93"
-                    class="w-full h-64 object-cover">
+        </h1>
 
-                <div class="p-8">
+        <div class="grid md:grid-cols-3 gap-8">
 
-                    <span class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm">
-                        50% OFF
-                    </span>
+            @foreach($promos as $promo)
 
-                    <h2 class="text-3xl font-bold text-gray-800 mt-6 mb-4">
-                        Cappuccino Promo
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+
+                @if($promo->image)
+
+                    <img
+                        src="{{ asset('storage/'.$promo->image) }}"
+                        class="w-full h-60 object-cover">
+
+                @endif
+
+                <div class="p-6">
+
+                    <h2 class="text-2xl font-bold mb-3">
+
+                        {{ $promo->title }}
+
                     </h2>
 
-                    <p class="text-gray-600 leading-relaxed mb-6">
-                        Nikmati cappuccino premium dengan diskon spesial hingga 50%.
+                    <p class="text-gray-600 mb-4">
+
+                        {{ $promo->description }}
+
                     </p>
 
-                    <button
-                        class="w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-xl text-lg font-semibold transition">
+                    <p class="text-sm text-gray-500">
 
-                        Claim Promo
+                        {{ $promo->start_date }}
 
-                    </button>
+                        -
+
+                        {{ $promo->end_date }}
+
+                    </p>
 
                 </div>
 
             </div>
 
-            <!-- Promo Card 2 -->
-            <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition">
-
-                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4"
-                    class="w-full h-64 object-cover">
-
-                <div class="p-8">
-
-                    <span class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm">
-                        BUY 1 GET 1
-                    </span>
-
-                    <h2 class="text-3xl font-bold text-gray-800 mt-6 mb-4">
-                        Burger Combo
-                    </h2>
-
-                    <p class="text-gray-600 leading-relaxed mb-6">
-                        Beli satu burger gratis satu khusus akhir pekan.
-                    </p>
-
-                    <button
-                        class="w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-xl text-lg font-semibold transition">
-
-                        Claim Promo
-
-                    </button>
-
-                </div>
-
-            </div>
-
-            <!-- Promo Card 3 -->
-            <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition">
-
-                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085"
-                    class="w-full h-64 object-cover">
-
-                <div class="p-8">
-
-                    <span class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm">
-                        FREE DESSERT
-                    </span>
-
-                    <h2 class="text-3xl font-bold text-gray-800 mt-6 mb-4">
-                        Coffee Package
-                    </h2>
-
-                    <p class="text-gray-600 leading-relaxed mb-6">
-                        Setiap pembelian coffee package mendapatkan dessert gratis.
-                    </p>
-
-                    <button
-                        class="w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-xl text-lg font-semibold transition">
-
-                        Claim Promo
-
-                    </button>
-
-                </div>
-
-            </div>
+            @endforeach
 
         </div>
 

@@ -24,40 +24,100 @@
 
             <nav class="space-y-4">
 
+                <!-- Dashboard -->
                 <a href="/admin/dashboard"
-                    class="block py-3 px-5 rounded-xl bg-orange-500 text-white font-semibold">
+                    class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
 
                     Dashboard
 
                 </a>
 
+                <!-- Menu -->
                 <a href="/admin/menu"
                     class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
 
-                    Manage Menu
+                    Menu
 
                 </a>
 
+                <!-- Orders -->
                 <a href="/admin/orders"
                     class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
 
-                    Customer Orders
+                    Orders
 
                 </a>
 
-                <a href="/admin/promo"
+                <!-- Reservasi -->
+                <a href="/admin/reservasi"
                     class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
 
-                    Manage Promo
+                    Reservasi
 
                 </a>
 
+                <!-- Response -->
                 <a href="/admin/response"
                     class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
 
-                    Customer Response
+                    Response
 
                 </a>
+
+                <!-- Promo -->
+                <a href="/admin/promo"
+                    class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
+
+                    Promo
+
+                </a>
+
+                <!-- About Us -->
+                <a href="/admin/about"
+                    class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
+
+                    About Us
+
+                </a>
+
+                <!-- Store -->
+                <a href="/admin/store"
+                    class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
+
+                    Store
+
+                </a>
+
+                <!-- QR Table -->
+                <a href="/admin/table"
+                    class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
+
+                    QR Table
+
+                </a>
+
+                <!-- Report -->
+                <a href="/admin/report/pdf"
+                    class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
+
+                    Download Report
+
+                </a>
+
+                <!-- Logout -->
+                <form method="POST" action="{{ route('logout') }}">
+
+                    @csrf
+
+                    <button
+                        type="submit"
+                        class="w-full text-left py-3 px-5 rounded-xl bg-red-500 hover:bg-red-600 transition">
+
+                        Logout
+
+                    </button>
+
+                </form>
 
             </nav>
 

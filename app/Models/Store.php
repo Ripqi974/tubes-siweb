@@ -7,9 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 class Store extends Model
 {
     protected $fillable = [
-        'name',
+
+        'store_name',
+
         'address',
+
+        'phone',
+
         'open_hour',
-        'image'
+
+        'maps_link'
     ];
 }

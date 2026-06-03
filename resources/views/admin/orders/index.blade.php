@@ -2,87 +2,166 @@
 
 @section('content')
 
-<h1 class="text-5xl font-bold text-gray-800 mb-10">
+<h1 class="text-5xl font-bold mb-10">
 
     Customer Orders
 
 </h1>
 
-<div class="bg-white rounded-3xl shadow-xl p-10 overflow-x-auto">
+<table class="w-full bg-white rounded-3xl shadow-xl">
 
-    <table class="w-full">
+    <thead>
 
-        <thead>
+        <tr>
 
-            <tr class="border-b">
+            <th class="p-4">ID</th>
 
-                <th class="text-left py-4">Customer</th>
-                <th class="text-left py-4">Phone</th>
-                <th class="text-left py-4">Table</th>
-                <th class="text-left py-4">Payment</th>
-                <th class="text-left py-4">Total</th>
-                <th class="text-left py-4">Status</th>
-                <th class="text-left py-4">Action</th>
+            <th class="p-4">Customer</th>
 
-            </tr>
+            <th class="p-4">Table</th>
 
-        </thead>
+            <th class="p-4">Total</th>
 
-        <tbody>
+            <th class="p-4">Payment</th>
 
-            @foreach($orders as $order)
+            <th class="p-4">Status</th>
 
-            <tr class="border-b">
+            <th class="p-4">Action</th>
 
-                <td class="py-5">
-                    {{ $order->customer_name }}
-                </td>
+        </tr>
 
-                <td>
-                    {{ $order->phone }}
-                </td>
+    </thead>
 
-                <td>
-                    {{ $order->table_number }}
-                </td>
+    <tbody>
 
-                <td>
-                    {{ $order->payment_method }}
-                </td>
+        @foreach($orders as $order)
 
-                <td>
-                    Rp {{ number_format($order->total_price) }}
-                </td>
+        <tr class="border-b">
 
-                <td>
+            <td class="p-4">
 
-                    <span class="bg-orange-500 text-white px-4 py-2 rounded-lg">
+                #{{ $order->id }}
 
-                        {{ $order->status }}
+            </td>
+
+            <td class="p-4">
+
+                {{ $order->customer_name }}
+
+            </td>
+
+            <td class="p-4">
+
+                {{ $order->table_number }}
+
+            </td>
+
+            <td class="p-4">
+
+                Rp {{ number_format($order->total_price) }}
+
+            </td>
+
+            <td class="p-4">
+
+                {{ $order->payment_method }}
+
+            </td>
+
+            <td class="p-4">
+
+                @if($order->status == 'pending')
+
+                    <span class="bg-yellow-100 text-yellow-700 px-3 py-2 rounded">
+
+                        Pending
 
                     </span>
 
-                </td>
+                @elseif($order->status == 'processing')
 
-                <td>
+                    <span class="bg-blue-100 text-blue-700 px-3 py-2 rounded">
 
-                    <a href="/admin/orders/{{ $order->id }}"
-                        class="bg-blue-500 text-white px-5 py-2 rounded-lg">
+                        Diproses
 
-                        Detail
+                    </span>
 
-                    </a>
+                @elseif($order->status == 'completed')
 
-                </td>
+                    <span class="bg-green-100 text-green-700 px-3 py-2 rounded">
 
-            </tr>
+                        Selesai
 
-            @endforeach
+                    </span>
 
-        </tbody>
+                @else
 
-    </table>
+                    <span class="bg-red-100 text-red-700 px-3 py-2 rounded">
 
-</div>
+                        Dibatalkan
+
+                    </span>
+
+                @endif
+
+            </td>
+
+            <td class="p-4">
+
+                <form
+                    action="/admin/orders/{{ $order->id }}/status"
+                    method="POST">
+
+                    @csrf
+                    @method('PUT')
+
+                    <select
+                        name="status"
+                        class="border rounded px-3 py-2">
+
+                        <option value="pending">
+
+                            Pending
+
+                        </option>
+
+                        <option value="processing">
+
+                            Diproses
+
+                        </option>
+
+                        <option value="completed">
+
+                            Selesai
+
+                        </option>
+
+                        <option value="cancelled">
+
+                            Dibatalkan
+
+                        </option>
+
+                    </select>
+
+                    <button
+                        class="bg-orange-500 text-white px-4 py-2 rounded ml-2">
+
+                        Update
+
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+        @endforeach
+
+    </tbody>
+
+</table>
 
 @endsection

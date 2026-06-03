@@ -19,6 +19,23 @@
 
 </section>
 
+<!-- Download PDF -->
+<section class="py-10 bg-white">
+
+    <div class="container mx-auto px-6 text-center">
+
+        <a
+            href="/menu/download/pdf"
+            class="bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-xl font-semibold transition">
+
+            Download Menu PDF
+
+        </a>
+
+    </div>
+
+</section>
+
 <!-- Menu Section -->
 <section class="py-20 bg-gray-100 min-h-screen">
 
@@ -66,20 +83,21 @@
 
                     </h3>
 
-                    <!-- Button -->
-<form action="/cart/add/{{ $menu->id }}"
-    method="POST">
+                    <!-- Add To Cart -->
+                    <form action="/cart/add/{{ $menu->id }}"
+                        method="POST">
 
-    @csrf
+                        @csrf
 
-    <button
-        class="w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-xl text-lg font-semibold transition">
+                        <button
+                            class="w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-xl text-lg font-semibold transition">
 
-        Add To Cart
+                            Add To Cart
 
-    </button>
+                        </button>
 
-</form>
+                    </form>
+
                 </div>
 
             </div>

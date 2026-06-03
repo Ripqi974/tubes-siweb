@@ -6,29 +6,27 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-public function up(): void
-{
-    Schema::create('promos', function (Blueprint $table) {
+    public function up(): void
+    {
+        Schema::create('promos', function (Blueprint $table) {
 
-        $table->id();
+            $table->id();
 
-        $table->string('title');
+            $table->string('title');
 
-        $table->text('description');
+            $table->text('description');
 
-        $table->string('image')->nullable();
+            $table->string('image')->nullable();
 
-        $table->timestamps();
+            $table->date('start_date');
 
-    });
-}
+            $table->date('end_date');
 
-    /**
-     * Reverse the migrations.
-     */
+            $table->timestamps();
+
+        });
+    }
+
     public function down(): void
     {
         Schema::dropIfExists('promos');

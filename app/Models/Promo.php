@@ -7,8 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 class Promo extends Model
 {
     protected $fillable = [
+
         'title',
+
         'description',
-        'image'
+
+        'image',
+
+        'start_date',
+
+        'end_date'
     ];
 }

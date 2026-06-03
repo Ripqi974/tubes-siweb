@@ -6,33 +6,31 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-public function up(): void
-{
-    Schema::create('responses', function (Blueprint $table) {
+    public function up(): void
+    {
+        Schema::create('responses', function (Blueprint $table) {
 
-        $table->id();
+            $table->id();
 
-        $table->string('name');
+            $table->string('name');
 
-        $table->string('favorite_menu');
+            $table->string('email')->nullable();
 
-        $table->string('suggested_menu');
+            $table->enum('type', [
+                'food',
+                'drink',
+                'new_menu'
+            ]);
 
-        $table->text('feedback');
+            $table->string('menu_name')->nullable();
 
-        $table->integer('rating');
+            $table->text('message');
 
-        $table->timestamps();
+            $table->timestamps();
 
-    });
-}
+        });
+    }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('responses');

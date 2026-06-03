@@ -2,122 +2,58 @@
 
 @section('content')
 
-<!-- Header -->
-<section class="bg-orange-500 py-24">
-
-    <div class="container mx-auto px-6 text-center text-white">
-
-        <h1 class="text-6xl font-bold mb-6">
-            Find A Store
-        </h1>
-
-        <p class="text-xl">
-            Temukan lokasi CafeMeet terdekat dari Anda
-        </p>
-
-    </div>
-
-</section>
-
-<!-- Store List -->
-<section class="py-24 bg-gray-100 min-h-screen">
+<section class="py-20 bg-gray-100">
 
     <div class="container mx-auto px-6">
 
-        <div class="grid md:grid-cols-3 gap-10">
+        <h1 class="text-5xl font-bold text-center mb-16">
 
-            <!-- Store 1 -->
-            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+            Find Our Store
 
-                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24"
-                    class="w-full h-64 object-cover">
+        </h1>
 
-                <div class="p-8">
+        <div class="grid md:grid-cols-3 gap-8">
 
-                    <h2 class="text-3xl font-bold text-gray-800 mb-4">
-                        CafeMeet Jakarta
-                    </h2>
+            @foreach($stores as $store)
 
-                    <p class="text-gray-600 mb-4">
-                        Jl. Sudirman No. 20 Jakarta
-                    </p>
+            <div class="bg-white p-8 rounded-3xl shadow-xl">
 
-                    <p class="text-gray-600 mb-8">
-                        Open : 08:00 - 23:00
-                    </p>
+                <h2 class="text-2xl font-bold mb-4">
 
-                    <button
-                        class="w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-xl text-lg font-semibold transition">
+                    {{ $store->store_name }}
 
-                        View Location
+                </h2>
 
-                    </button>
+                <p class="mb-3">
 
-                </div>
+                    📍 {{ $store->address }}
 
-            </div>
+                </p>
 
-            <!-- Store 2 -->
-            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                <p class="mb-3">
 
-                <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814"
-                    class="w-full h-64 object-cover">
+                    ☎ {{ $store->phone }}
 
-                <div class="p-8">
+                </p>
 
-                    <h2 class="text-3xl font-bold text-gray-800 mb-4">
-                        CafeMeet Bandung
-                    </h2>
+                <p class="mb-5">
 
-                    <p class="text-gray-600 mb-4">
-                        Jl. Braga No. 10 Bandung
-                    </p>
+                    🕒 {{ $store->open_hour }}
 
-                    <p class="text-gray-600 mb-8">
-                        Open : 09:00 - 24:00
-                    </p>
+                </p>
 
-                    <button
-                        class="w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-xl text-lg font-semibold transition">
+                <a
+                    href="{{ $store->maps_link }}"
+                    target="_blank"
+                    class="bg-orange-500 text-white px-5 py-3 rounded-xl">
 
-                        View Location
+                    Open Maps
 
-                    </button>
-
-                </div>
+                </a>
 
             </div>
 
-            <!-- Store 3 -->
-            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
-
-                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085"
-                    class="w-full h-64 object-cover">
-
-                <div class="p-8">
-
-                    <h2 class="text-3xl font-bold text-gray-800 mb-4">
-                        CafeMeet Surabaya
-                    </h2>
-
-                    <p class="text-gray-600 mb-4">
-                        Jl. Tunjungan No. 18 Surabaya
-                    </p>
-
-                    <p class="text-gray-600 mb-8">
-                        Open : 08:00 - 22:00
-                    </p>
-
-                    <button
-                        class="w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-xl text-lg font-semibold transition">
-
-                        View Location
-
-                    </button>
-
-                </div>
-
-            </div>
+            @endforeach
 
         </div>
 

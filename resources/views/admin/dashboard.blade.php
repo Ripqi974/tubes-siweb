@@ -2,168 +2,184 @@
 
 @section('content')
 
-<!-- Header -->
-<div class="mb-10">
+<h1 class="text-5xl font-bold mb-10">
 
-    <h1 class="text-5xl font-bold text-gray-800 mb-4">
+    Dashboard Admin
 
-        Admin Dashboard
+</h1>
 
-    </h1>
+<!-- Statistik -->
+<div class="grid md:grid-cols-3 gap-8">
 
-    <p class="text-gray-600 text-lg">
+    <!-- Menu -->
+    <div class="bg-white p-8 rounded-3xl shadow">
 
-        Selamat datang di dashboard admin CafeMeet
+        <h2 class="text-gray-500 text-lg">
+            Total Menu
+        </h2>
+
+        <p class="text-5xl font-bold mt-4">
+            {{ $totalMenu }}
+        </p>
+
+    </div>
+
+    <!-- Order -->
+    <div class="bg-white p-8 rounded-3xl shadow">
+
+        <h2 class="text-gray-500 text-lg">
+            Total Order
+        </h2>
+
+        <p class="text-5xl font-bold mt-4">
+            {{ $totalOrder }}
+        </p>
+
+    </div>
+
+    <!-- Reservasi -->
+    <div class="bg-white p-8 rounded-3xl shadow">
+
+        <h2 class="text-gray-500 text-lg">
+            Total Reservasi
+        </h2>
+
+        <p class="text-5xl font-bold mt-4">
+            {{ $totalReservasi }}
+        </p>
+
+    </div>
+
+    <!-- Response -->
+    <div class="bg-white p-8 rounded-3xl shadow">
+
+        <h2 class="text-gray-500 text-lg">
+            Total Response
+        </h2>
+
+        <p class="text-5xl font-bold mt-4">
+            {{ $totalResponse }}
+        </p>
+
+    </div>
+
+    <!-- Promo -->
+    <div class="bg-white p-8 rounded-3xl shadow">
+
+        <h2 class="text-gray-500 text-lg">
+            Total Promo
+        </h2>
+
+        <p class="text-5xl font-bold mt-4">
+            {{ $totalPromo }}
+        </p>
+
+    </div>
+
+    <!-- Revenue -->
+    <div class="bg-white p-8 rounded-3xl shadow">
+
+        <h2 class="text-gray-500 text-lg">
+            Total Revenue
+        </h2>
+
+        <p class="text-4xl font-bold mt-4 text-green-600">
+
+            Rp {{ number_format($totalRevenue) }}
+
+        </p>
+
+    </div>
+    
+    <div class="bg-red-50 p-8 rounded-3xl shadow">
+
+    <h2 class="text-red-500 text-lg">
+
+        Pending Order
+
+    </h2>
+
+    <p class="text-5xl font-bold mt-4 text-red-600">
+
+        {{ $pendingOrders }}
 
     </p>
 
 </div>
 
-<!-- Statistic Cards -->
-<div class="grid md:grid-cols-4 gap-8 mb-12">
+</div>
 
-    <!-- Card -->
-    <div class="bg-white rounded-3xl shadow-xl p-8">
+<!-- Grafik Penjualan -->
+<div class="bg-white p-8 rounded-3xl shadow-xl mt-10">
 
-        <h2 class="text-gray-500 text-lg mb-4">
-            Total Menu
-        </h2>
+    <h2 class="text-3xl font-bold mb-8">
 
-        <h1 class="text-5xl font-bold text-orange-500">
-            25
-        </h1>
+        Grafik Penjualan Bulanan
 
-    </div>
+    </h2>
 
-    <!-- Card -->
-    <div class="bg-white rounded-3xl shadow-xl p-8">
-
-        <h2 class="text-gray-500 text-lg mb-4">
-            Total Orders
-        </h2>
-
-        <h1 class="text-5xl font-bold text-orange-500">
-            120
-        </h1>
-
-    </div>
-
-    <!-- Card -->
-    <div class="bg-white rounded-3xl shadow-xl p-8">
-
-        <h2 class="text-gray-500 text-lg mb-4">
-            Promo Active
-        </h2>
-
-        <h1 class="text-5xl font-bold text-orange-500">
-            8
-        </h1>
-
-    </div>
-
-    <!-- Card -->
-    <div class="bg-white rounded-3xl shadow-xl p-8">
-
-        <h2 class="text-gray-500 text-lg mb-4">
-            Customer Feedback
-        </h2>
-
-        <h1 class="text-5xl font-bold text-orange-500">
-            58
-        </h1>
-
-    </div>
+    <canvas id="salesChart"></canvas>
 
 </div>
 
-<!-- Recent Orders -->
-<div class="bg-white rounded-3xl shadow-xl p-10">
+<!-- Chart JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <div class="flex justify-between items-center mb-8">
+<script>
 
-        <h2 class="text-3xl font-bold text-gray-800">
-            Recent Orders
-        </h2>
+const salesData = @json($sales);
 
-    </div>
+const labels = salesData.map(item => {
 
-    <div class="overflow-x-auto">
+    return 'Bulan ' + item.month;
 
-        <table class="w-full">
+});
 
-            <thead>
+const totals = salesData.map(item => {
 
-                <tr class="border-b">
+    return item.total;
 
-                    <th class="text-left py-4">Customer</th>
-                    <th class="text-left py-4">Menu</th>
-                    <th class="text-left py-4">Total</th>
-                    <th class="text-left py-4">Status</th>
+});
 
-                </tr>
+new Chart(
 
-            </thead>
+    document.getElementById('salesChart'),
 
-            <tbody>
+    {
 
-                <tr class="border-b">
+        type: 'bar',
 
-                    <td class="py-5">
-                        Sandy
-                    </td>
+        data: {
 
-                    <td>
-                        Cappuccino
-                    </td>
+            labels: labels,
 
-                    <td>
-                        Rp 25.000
-                    </td>
+            datasets: [{
 
-                    <td>
+                label: 'Total Penjualan',
 
-                        <span class="bg-green-500 text-white px-4 py-2 rounded-lg text-sm">
+                data: totals,
 
-                            Completed
+                borderWidth: 1
 
-                        </span>
+            }]
+        },
 
-                    </td>
+        options: {
 
-                </tr>
+            responsive: true,
 
-                <tr class="border-b">
+            scales: {
 
-                    <td class="py-5">
-                        Dwi
-                    </td>
+                y: {
 
-                    <td>
-                        Burger
-                    </td>
+                    beginAtZero: true
 
-                    <td>
-                        Rp 50.000
-                    </td>
+                }
+            }
+        }
+    }
+);
 
-                    <td>
-
-                        <span class="bg-yellow-500 text-white px-4 py-2 rounded-lg text-sm">
-
-                            Pending
-
-                        </span>
-
-                    </td>
-
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</div>
+</script>
 
 @endsection

@@ -3,8 +3,6 @@
 namespace App\Http\Controllers\Customer;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-
 use App\Models\Cart;
 use App\Models\CartItem;
 use App\Models\Menu;
@@ -12,12 +10,19 @@ use App\Models\Menu;
 class CartController extends Controller
 {
     public function index()
-    {
-        $cart = Cart::where('session_id', session()->getId())
-            ->first();
+{
+    $cart = Cart::with('items.menu')
+        ->where(
+            'session_id',
+            session()->getId()
+        )
+        ->first();
 
-        return view('customer.cart', compact('cart'));
-    }
+    return view(
+        'customer.cart',
+        compact('cart')
+    );
+}
 
     public function add($id)
     {
@@ -44,15 +49,15 @@ class CartController extends Controller
             ]);
         }
 
-        return redirect('/cart');
+        return redirect('/cart')
+            ->with('success', 'Menu berhasil ditambahkan');
     }
 
     public function remove($id)
     {
-        $item = CartItem::findOrFail($id);
+        CartItem::findOrFail($id)->delete();
 
-        $item->delete();
-
-        return back();
+        return back()
+            ->with('success', 'Item berhasil dihapus');
     }
 }

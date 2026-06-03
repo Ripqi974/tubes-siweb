@@ -3,12 +3,17 @@
 namespace App\Http\Controllers\Customer;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Models\Store;
 
 class StoreController extends Controller
 {
     public function index()
     {
-        return view('customer.store');
+        $stores = Store::all();
+
+        return view(
+            'customer.store',
+            compact('stores')
+        );
     }
 }
