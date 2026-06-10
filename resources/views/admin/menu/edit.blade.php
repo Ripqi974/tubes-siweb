@@ -2,110 +2,190 @@
 
 @section('content')
 
-<h1 class="text-5xl font-bold text-gray-800 mb-10">
-    Edit Menu
-</h1>
+<div class="mb-10">
 
-<form action="{{ route('menu.update', $menu->id) }}"
-    method="POST"
-    enctype="multipart/form-data"
-    class="bg-white p-10 rounded-3xl shadow-xl">
+    <h1 class="text-5xl font-extrabold text-green-800 mb-3">
 
-    @csrf
-    @method('PUT')
+        Edit Menu
 
-    <div class="mb-6">
+    </h1>
 
-        <label class="block mb-3 font-semibold">
-            Category
-        </label>
+    <p class="text-gray-600 text-lg">
 
-        <select name="category_id"
-            class="w-full border rounded-xl px-5 py-4">
+        Perbarui informasi menu cafe dengan mudah.
 
-            @foreach($categories as $category)
+    </p>
 
-            <option value="{{ $category->id }}"
-                {{ $menu->category_id == $category->id ? 'selected' : '' }}>
+</div>
 
-                {{ $category->name }}
+<div
+    class="bg-gradient-to-br from-green-50 via-white to-amber-50 p-10 rounded-3xl shadow-xl">
 
-            </option>
+    <form
+        action="{{ route('menu.update', $menu->id) }}"
+        method="POST"
+        enctype="multipart/form-data">
 
-            @endforeach
+        @csrf
+        @method('PUT')
 
-        </select>
+        <!-- Category -->
 
-    </div>
+        <div class="mb-6">
 
-    <div class="mb-6">
+            <label
+                class="block mb-3 font-semibold text-green-800">
 
-        <label class="block mb-3 font-semibold">
-            Menu Name
-        </label>
+                Category
 
-        <input type="text"
-            name="name"
-            value="{{ $menu->name }}"
-            class="w-full border rounded-xl px-5 py-4">
+            </label>
 
-    </div>
+            <select
+                name="category_id"
+                class="w-full border border-green-200 rounded-2xl px-5 py-4 focus:border-green-500 focus:ring-green-500">
 
-    <div class="mb-6">
+                @foreach($categories as $category)
 
-        <label class="block mb-3 font-semibold">
-            Description
-        </label>
+                <option
+                    value="{{ $category->id }}"
+                    {{ $menu->category_id == $category->id ? 'selected' : '' }}>
 
-        <textarea name="description"
-            rows="5"
-            class="w-full border rounded-xl px-5 py-4">{{ $menu->description }}</textarea>
+                    {{ $category->name }}
 
-    </div>
+                </option>
 
-    <div class="mb-6">
+                @endforeach
 
-        <label class="block mb-3 font-semibold">
-            Price
-        </label>
+            </select>
 
-        <input type="number"
-            name="price"
-            value="{{ $menu->price }}"
-            class="w-full border rounded-xl px-5 py-4">
+        </div>
 
-    </div>
+        <!-- Menu Name -->
 
-    <div class="mb-6">
+        <div class="mb-6">
 
-        <label class="block mb-3 font-semibold">
-            Current Image
-        </label>
+            <label
+                class="block mb-3 font-semibold text-green-800">
 
-        <img src="{{ asset('storage/' . $menu->image) }}"
-            class="w-40 rounded-xl">
+                Menu Name
 
-    </div>
+            </label>
 
-    <div class="mb-10">
+            <input
+                type="text"
+                name="name"
+                value="{{ $menu->name }}"
 
-        <label class="block mb-3 font-semibold">
-            New Image
-        </label>
+                class="w-full border border-green-200 rounded-2xl px-5 py-4 focus:border-green-500 focus:ring-green-500">
 
-        <input type="file"
-            name="image"
-            class="w-full border rounded-xl px-5 py-4">
+        </div>
 
-    </div>
+        <!-- Description -->
 
-    <button
-        class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl">
+        <div class="mb-6">
 
-        Update Menu
+            <label
+                class="block mb-3 font-semibold text-green-800">
 
-    </button>
+                Description
 
-</form>
+            </label>
+
+            <textarea
+                name="description"
+                rows="5"
+
+                class="w-full border border-green-200 rounded-2xl px-5 py-4 focus:border-green-500 focus:ring-green-500">{{ $menu->description }}</textarea>
+
+        </div>
+
+        <!-- Price -->
+
+        <div class="mb-6">
+
+            <label
+                class="block mb-3 font-semibold text-green-800">
+
+                Price
+
+            </label>
+
+            <input
+                type="number"
+                name="price"
+                value="{{ $menu->price }}"
+
+                class="w-full border border-green-200 rounded-2xl px-5 py-4 focus:border-green-500 focus:ring-green-500">
+
+        </div>
+
+        <!-- Current Image -->
+
+        <div class="mb-8">
+
+            <label
+                class="block mb-3 font-semibold text-green-800">
+
+                Current Image
+
+            </label>
+
+            <div
+                class="bg-white p-4 rounded-3xl shadow-md inline-block">
+
+                <img
+                    src="{{ asset('storage/' . $menu->image) }}"
+                    class="w-56 rounded-2xl">
+
+            </div>
+
+        </div>
+
+        <!-- Upload New Image -->
+
+        <div class="mb-8">
+
+            <label
+                class="block mb-3 font-semibold text-green-800">
+
+                Upload New Image
+
+            </label>
+
+            <input
+                type="file"
+                name="image"
+
+                class="w-full border border-green-200 bg-white rounded-2xl px-5 py-4">
+
+        </div>
+
+        <!-- Action Buttons -->
+
+        <div class="flex gap-4">
+
+            <button
+                type="submit"
+
+                class="bg-green-700 hover:bg-green-800 text-white px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition duration-300">
+
+                ✏️ Update Menu
+
+            </button>
+
+            <a
+                href="{{ route('menu.index') }}"
+
+                class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-8 py-4 rounded-2xl transition">
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
 
 @endsection

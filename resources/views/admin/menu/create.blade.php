@@ -2,95 +2,166 @@
 
 @section('content')
 
-<h1 class="text-5xl font-bold text-gray-800 mb-10">
-    Add New Menu
-</h1>
+<div class="mb-10">
 
-<form action="{{ route('menu.store') }}"
-    method="POST"
-    enctype="multipart/form-data"
-    class="bg-white p-10 rounded-3xl shadow-xl">
+    <h1 class="text-5xl font-extrabold text-green-800 mb-3">
 
-    @csrf
+        Add New Menu
 
-    <div class="mb-6">
+    </h1>
 
-        <label class="block mb-3 font-semibold">
-            Category
-        </label>
+    <p class="text-gray-600 text-lg">
 
-        <select name="category_id"
-            class="w-full border rounded-xl px-5 py-4">
+        Tambahkan menu baru untuk ditampilkan kepada pelanggan.
 
-            @foreach($categories as $category)
+    </p>
 
-            <option value="{{ $category->id }}">
+</div>
 
-                {{ $category->name }}
+<div
+    class="bg-gradient-to-br from-green-50 via-white to-amber-50 p-10 rounded-3xl shadow-xl">
 
-            </option>
+    <form
+        action="{{ route('menu.store') }}"
+        method="POST"
+        enctype="multipart/form-data">
 
-            @endforeach
+        @csrf
 
-        </select>
+        <!-- Category -->
 
-    </div>
+        <div class="mb-6">
 
-    <div class="mb-6">
+            <label
+                class="block mb-3 font-semibold text-green-800">
 
-        <label class="block mb-3 font-semibold">
-            Menu Name
-        </label>
+                Category
 
-        <input type="text"
-            name="name"
-            class="w-full border rounded-xl px-5 py-4">
+            </label>
 
-    </div>
+            <select
+                name="category_id"
+                class="w-full border border-green-200 rounded-2xl px-5 py-4 focus:border-green-500 focus:ring-green-500">
 
-    <div class="mb-6">
+                @foreach($categories as $category)
 
-        <label class="block mb-3 font-semibold">
-            Description
-        </label>
+                <option value="{{ $category->id }}">
 
-        <textarea name="description"
-            rows="5"
-            class="w-full border rounded-xl px-5 py-4"></textarea>
+                    {{ $category->name }}
 
-    </div>
+                </option>
 
-    <div class="mb-6">
+                @endforeach
 
-        <label class="block mb-3 font-semibold">
-            Price
-        </label>
+            </select>
 
-        <input type="number"
-            name="price"
-            class="w-full border rounded-xl px-5 py-4">
+        </div>
 
-    </div>
+        <!-- Menu Name -->
 
-    <div class="mb-10">
+        <div class="mb-6">
 
-        <label class="block mb-3 font-semibold">
-            Image
-        </label>
+            <label
+                class="block mb-3 font-semibold text-green-800">
 
-        <input type="file"
-            name="image"
-            class="w-full border rounded-xl px-5 py-4">
+                Menu Name
 
-    </div>
+            </label>
 
-    <button
-        class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl">
+            <input
+                type="text"
+                name="name"
+                placeholder="Contoh: Cappuccino"
 
-        Save Menu
+                class="w-full border border-green-200 rounded-2xl px-5 py-4 focus:border-green-500 focus:ring-green-500">
 
-    </button>
+        </div>
 
-</form>
+        <!-- Description -->
+
+        <div class="mb-6">
+
+            <label
+                class="block mb-3 font-semibold text-green-800">
+
+                Description
+
+            </label>
+
+            <textarea
+                name="description"
+                rows="5"
+                placeholder="Deskripsi menu..."
+
+                class="w-full border border-green-200 rounded-2xl px-5 py-4 focus:border-green-500 focus:ring-green-500"></textarea>
+
+        </div>
+
+        <!-- Price -->
+
+        <div class="mb-6">
+
+            <label
+                class="block mb-3 font-semibold text-green-800">
+
+                Price
+
+            </label>
+
+            <input
+                type="number"
+                name="price"
+                placeholder="25000"
+
+                class="w-full border border-green-200 rounded-2xl px-5 py-4 focus:border-green-500 focus:ring-green-500">
+
+        </div>
+
+        <!-- Upload Image -->
+
+        <div class="mb-8">
+
+            <label
+                class="block mb-3 font-semibold text-green-800">
+
+                Menu Image
+
+            </label>
+
+            <input
+                type="file"
+                name="image"
+
+                class="w-full border border-green-200 bg-white rounded-2xl px-5 py-4">
+
+        </div>
+
+        <!-- Action Button -->
+
+        <div class="flex gap-4">
+
+            <button
+                type="submit"
+
+                class="bg-green-700 hover:bg-green-800 text-white px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition duration-300">
+
+                🍽 Save Menu
+
+            </button>
+
+            <a
+                href="{{ route('menu.index') }}"
+
+                class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-8 py-4 rounded-2xl transition">
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
 
 @endsection

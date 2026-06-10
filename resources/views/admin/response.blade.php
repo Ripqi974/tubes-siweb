@@ -3,59 +3,69 @@
 @section('content')
 
 <!-- Header -->
-<div class="mb-10">
+<div class="mb-8">
 
-    <h1 class="text-5xl font-bold text-gray-800 mb-3">
+    <h1 class="text-4xl font-bold text-green-900">
         Customer Feedback
     </h1>
 
-    <p class="text-gray-600">
-        Kritik dan saran customer CafeMeet
+    <p class="text-green-700 mt-2">
+        Kritik, saran, dan masukan pelanggan CafeMeet
     </p>
 
 </div>
 
 <!-- Feedback List -->
-<div class="space-y-8">
+<div class="space-y-6">
 
     <!-- Feedback Card -->
-    <div class="bg-white rounded-3xl shadow-xl p-8">
+    <div class="bg-white rounded-3xl shadow-xl border border-green-100 p-8 hover:shadow-2xl transition">
 
-        <div class="flex justify-between items-center mb-6">
+        <div class="flex justify-between items-start mb-6">
 
             <div>
 
-                <h2 class="text-2xl font-bold text-gray-800">
+                <h2 class="text-2xl font-bold text-green-900">
                     Sandy
                 </h2>
 
-                <p class="text-gray-500">
+                <p class="text-green-700 mt-1">
                     Favorite Menu : Cappuccino
                 </p>
 
             </div>
 
-            <span class="bg-orange-500 text-white px-4 py-2 rounded-lg">
+            <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full font-semibold">
+
                 ⭐ 5
+
             </span>
 
         </div>
 
-        <p class="text-gray-600 leading-relaxed mb-6">
+        <div class="bg-green-50 rounded-2xl p-5 mb-5">
 
-            Cafe sangat nyaman dan kopinya enak.
-            Semoga bisa menambahkan lebih banyak dessert.
+            <p class="text-gray-700 leading-relaxed">
 
-        </p>
+                Cafe sangat nyaman dan kopinya enak.
+                Semoga bisa menambahkan lebih banyak dessert.
 
-        <div class="bg-gray-100 rounded-2xl p-5">
+            </p>
 
-            <h3 class="font-bold text-gray-800 mb-2">
+        </div>
+
+        <div class="bg-amber-50 border border-amber-100 rounded-2xl p-5">
+
+            <h3 class="font-bold text-amber-700 mb-2">
+
                 Suggested Menu
+
             </h3>
 
-            <p class="text-gray-600">
+            <p class="text-gray-700">
+
                 Tiramisu Cake
+
             </p>
 
         </div>
@@ -63,43 +73,53 @@
     </div>
 
     <!-- Feedback Card -->
-    <div class="bg-white rounded-3xl shadow-xl p-8">
+    <div class="bg-white rounded-3xl shadow-xl border border-green-100 p-8 hover:shadow-2xl transition">
 
-        <div class="flex justify-between items-center mb-6">
+        <div class="flex justify-between items-start mb-6">
 
             <div>
 
-                <h2 class="text-2xl font-bold text-gray-800">
+                <h2 class="text-2xl font-bold text-green-900">
                     Dwi
                 </h2>
 
-                <p class="text-gray-500">
+                <p class="text-green-700 mt-1">
                     Favorite Menu : Pizza
                 </p>
 
             </div>
 
-            <span class="bg-orange-500 text-white px-4 py-2 rounded-lg">
+            <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full font-semibold">
+
                 ⭐ 4
+
             </span>
 
         </div>
 
-        <p class="text-gray-600 leading-relaxed mb-6">
+        <div class="bg-green-50 rounded-2xl p-5 mb-5">
 
-            Tempat nyaman untuk nongkrong dan meeting.
-            Pelayanan sangat ramah.
+            <p class="text-gray-700 leading-relaxed">
 
-        </p>
+                Tempat nyaman untuk nongkrong dan meeting.
+                Pelayanan sangat ramah.
 
-        <div class="bg-gray-100 rounded-2xl p-5">
+            </p>
 
-            <h3 class="font-bold text-gray-800 mb-2">
+        </div>
+
+        <div class="bg-amber-50 border border-amber-100 rounded-2xl p-5">
+
+            <h3 class="font-bold text-amber-700 mb-2">
+
                 Suggested Menu
+
             </h3>
 
-            <p class="text-gray-600">
+            <p class="text-gray-700">
+
                 Korean Garlic Bread
+
             </p>
 
         </div>

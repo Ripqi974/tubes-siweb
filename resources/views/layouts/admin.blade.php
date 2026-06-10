@@ -4,134 +4,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Admin Dashboard</title>
+    <title>Admin Dashboard - CafeMeet</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-
 </head>
 
 <body class="bg-gray-100">
 
-    <div class="flex min-h-screen">
+<div class="flex min-h-screen">
 
-        <!-- Sidebar -->
-        <aside class="w-72 bg-gray-900 text-white p-8">
+    <!-- SIDEBAR -->
+    <aside class="w-72 bg-gray-900 text-white flex flex-col">
 
-            <h2 class="text-4xl font-bold text-orange-500 mb-12">
+        <!-- BRAND -->
+        <div class="p-10 border-b border-gray-800">
+            <h2 class="text-4xl font-extrabold text-green-500">
                 CafeMeet
             </h2>
+            <p class="text-gray-400 text-base mt-2">
+                Admin Panel
+            </p>
+        </div>
 
-            <nav class="space-y-4">
+        <!-- NAVIGATION -->
+        <nav class="flex-1 p-6 space-y-3 text-lg">
 
-                <!-- Dashboard -->
-                <a href="/admin/dashboard"
-                    class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
+            <a href="/admin/dashboard"
+               class="block px-5 py-4 rounded-xl hover:bg-gray-800 transition">
+                Dashboard
+            </a>
 
-                    Dashboard
+            <a href="/admin/menu"
+               class="block px-5 py-4 rounded-xl hover:bg-gray-800 transition">
+                Menu
+            </a>
 
-                </a>
+            <a href="/admin/orders"
+               class="block px-5 py-4 rounded-xl hover:bg-gray-800 transition">
+                Orders
+            </a>
 
-                <!-- Menu -->
-                <a href="/admin/menu"
-                    class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
+            <a href="/admin/reservasi"
+               class="block px-5 py-4 rounded-xl hover:bg-gray-800 transition">
+                Reservasi
+            </a>
 
-                    Menu
+            <a href="/admin/response"
+               class="block px-5 py-4 rounded-xl hover:bg-gray-800 transition">
+                Response
+            </a>
 
-                </a>
+            <a href="/admin/promo"
+               class="block px-5 py-4 rounded-xl hover:bg-gray-800 transition">
+                Promo
+            </a>
 
-                <!-- Orders -->
-                <a href="/admin/orders"
-                    class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
+            <a href="/admin/about"
+               class="block px-5 py-4 rounded-xl hover:bg-gray-800 transition">
+                About Us
+            </a>
 
-                    Orders
+            <a href="/admin/store"
+               class="block px-5 py-4 rounded-xl hover:bg-gray-800 transition">
+                Store
+            </a>
 
-                </a>
+            <a href="/admin/table"
+               class="block px-5 py-4 rounded-xl hover:bg-gray-800 transition">
+                QR Table
+            </a>
 
-                <!-- Reservasi -->
-                <a href="/admin/reservasi"
-                    class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
+            <a href="/admin/users"
+               class="block px-5 py-4 rounded-xl hover:bg-gray-800 transition">
+                User Management
+            </a>
 
-                    Reservasi
+            <a href="{{ route('admin.reports') }}"
+               class="block px-5 py-4 rounded-xl hover:bg-gray-800 transition">
+                Reports
+            </a>
 
-                </a>
+        </nav>
 
-                <!-- Response -->
-                <a href="/admin/response"
-                    class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
+        <!-- LOGOUT -->
+        <div class="p-6 border-t border-gray-800">
 
-                    Response
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
 
-                </a>
+                <button type="submit"
+                        class="w-full py-4 rounded-xl bg-red-500 hover:bg-red-600 transition text-lg font-semibold">
+                    Logout
+                </button>
 
-                <!-- Promo -->
-                <a href="/admin/promo"
-                    class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
+            </form>
 
-                    Promo
+        </div>
 
-                </a>
+    </aside>
 
-                <!-- About Us -->
-                <a href="/admin/about"
-                    class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
+    <!-- CONTENT -->
+    <main class="flex-1 p-10">
+        @yield('content')
+    </main>
 
-                    About Us
-
-                </a>
-
-                <!-- Store -->
-                <a href="/admin/store"
-                    class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
-
-                    Store
-
-                </a>
-
-                <!-- QR Table -->
-                <a href="/admin/table"
-                    class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
-
-                    QR Table
-
-                </a>
-
-                <!-- Report -->
-                <a href="/admin/report/pdf"
-                    class="block py-3 px-5 rounded-xl hover:bg-gray-800 transition">
-
-                    Download Report
-
-                </a>
-
-                <!-- Logout -->
-                <form method="POST" action="{{ route('logout') }}">
-
-                    @csrf
-
-                    <button
-                        type="submit"
-                        class="w-full text-left py-3 px-5 rounded-xl bg-red-500 hover:bg-red-600 transition">
-
-                        Logout
-
-                    </button>
-
-                </form>
-
-            </nav>
-
-        </aside>
-
-        <!-- Main Content -->
-        <main class="flex-1 p-10">
-
-            @yield('content')
-
-        </main>
-
-    </div>
+</div>
 
 </body>
-
 </html>

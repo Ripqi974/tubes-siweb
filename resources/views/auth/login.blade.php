@@ -1,47 +1,161 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+<!DOCTYPE html>
+<html lang="en">
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+<head>
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CafeMeet</title>
+
+    @vite(['resources/css/app.css'])
+
+</head>
+
+<body class="min-h-screen bg-[#f4fbf7] flex items-center justify-center px-4">
+
+<!-- BACKGROUND DECOR -->
+<div class="absolute top-0 left-0 w-[500px] h-[500px] bg-green-300/20 rounded-full blur-3xl"></div>
+<div class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-emerald-300/20 rounded-full blur-3xl"></div>
+
+<div class="relative w-full max-w-6xl">
+
+    <div class="grid md:grid-cols-2 bg-white rounded-3xl shadow-2xl overflow-hidden">
+
+        <!-- LEFT SIDE -->
+        <div class="relative bg-gradient-to-br from-green-700 via-green-600 to-emerald-600 p-14 text-white flex flex-col justify-center">
+
+            <!-- glow -->
+            <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_left,_white,transparent_60%)]"></div>
+
+            <div class="relative z-10">
+
+                <h1 class="text-5xl font-bold mb-4">
+                    CafeMeet
+                </h1>
+
+                <p class="text-green-100 text-lg leading-relaxed">
+                    Sistem manajemen cafe modern untuk mengelola menu, reservasi,
+                    order, promo, dan laporan dalam satu platform.
+                </p>
+
+                <div class="mt-10">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6">
+                        <p class="text-sm text-green-100">
+                            ☕ “Good coffee, better experience, best system.”
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+        <!-- RIGHT SIDE -->
+        <div class="p-14">
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+            <div class="mb-10">
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+                <h2 class="text-3xl font-bold text-gray-800">
+                    Welcome Back
+                </h2>
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="remember">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+                <p class="text-gray-500 mt-2">
+                    Login untuk mengakses dashboard CafeMeet
+                </p>
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
+            </div>
+
+            @if(session('status'))
+                <div class="bg-green-50 border border-green-200 text-green-700 p-4 rounded-2xl mb-6">
+                    {{ session('status') }}
+                </div>
             @endif
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
+            <form method="POST" action="{{ route('login') }}">
+
+                @csrf
+
+                <!-- EMAIL -->
+                <div class="mb-6">
+
+                    <label class="block mb-2 font-semibold text-gray-700">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        required
+                        class="w-full bg-green-50 border border-green-100 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-green-500">
+
+                    @error('email')
+                        <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
+                    @enderror
+
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="mb-6">
+
+                    <label class="block mb-2 font-semibold text-gray-700">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        required
+                        class="w-full bg-green-50 border border-green-100 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-green-500">
+
+                    @error('password')
+                        <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
+                    @enderror
+
+                </div>
+
+                <!-- OPTIONS -->
+                <div class="flex items-center justify-between mb-8">
+
+                    <label class="flex items-center gap-2 text-gray-600">
+
+                        <input type="checkbox" name="remember" class="rounded text-green-600">
+
+                        Remember me
+
+                    </label>
+
+                    @if(Route::has('password.request'))
+                        <a href="{{ route('password.request') }}"
+                           class="text-green-600 hover:text-green-700 font-medium">
+                            Forgot password?
+                        </a>
+                    @endif
+
+                </div>
+
+                <!-- BUTTON -->
+                <button
+                    type="submit"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 rounded-2xl shadow-lg transition">
+
+                    Sign In
+
+                </button>
+
+            </form>
+
+            <!-- FOOT NOTE -->
+            <p class="text-center text-gray-400 text-sm mt-8">
+                © 2026 CafeMeet System
+            </p>
+
         </div>
-    </form>
-</x-guest-layout>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

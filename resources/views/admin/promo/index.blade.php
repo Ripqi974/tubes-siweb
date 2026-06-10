@@ -2,87 +2,158 @@
 
 @section('content')
 
-<div class="flex justify-between mb-10">
+<div class="flex justify-between items-center mb-10">
 
-    <h1 class="text-5xl font-bold">
+    <div>
 
-        Promo Management
+        <h1 class="text-5xl font-bold text-gray-800 mb-2">
+            Promo Management
+        </h1>
 
-    </h1>
+        <p class="text-green-700">
+            Kelola promo dan penawaran spesial cafe
+        </p>
+
+    </div>
 
     <a href="/admin/promo/create"
-        class="bg-orange-500 text-white px-6 py-3 rounded-xl">
+        class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-2xl shadow-lg transition duration-300">
 
-        Tambah Promo
+        + Tambah Promo
 
     </a>
 
 </div>
 
-<table class="w-full bg-white shadow rounded-xl">
+<div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-green-100">
 
-    <thead>
+    <div class="bg-gradient-to-r from-green-50 to-emerald-50 px-8 py-6 border-b border-green-100">
 
-        <tr>
+        <h2 class="text-2xl font-bold text-green-800">
+            Daftar Promo Aktif
+        </h2>
 
-            <th class="p-4">Judul</th>
+    </div>
 
-            <th class="p-4">Periode</th>
+    <div class="overflow-x-auto">
 
-            <th class="p-4">Aksi</th>
+        <table class="w-full">
 
-        </tr>
+            <thead>
 
-    </thead>
+                <tr class="bg-green-50">
 
-    <tbody>
+                    <th class="p-5 text-left font-semibold text-green-800">
+                        Judul Promo
+                    </th>
 
-        @foreach($promos as $promo)
+                    <th class="p-5 text-left font-semibold text-green-800">
+                        Periode Promo
+                    </th>
 
-        <tr class="border-b">
+                    <th class="p-5 text-center font-semibold text-green-800">
+                        Status
+                    </th>
 
-            <td class="p-4">
+                    <th class="p-5 text-center font-semibold text-green-800">
+                        Aksi
+                    </th>
 
-                {{ $promo->title }}
+                </tr>
 
-            </td>
+            </thead>
 
-            <td class="p-4">
+            <tbody>
 
-                {{ $promo->start_date }}
+                @forelse($promos as $promo)
 
-                -
+                <tr class="border-b hover:bg-green-50 transition">
 
-                {{ $promo->end_date }}
+                    <td class="p-5">
 
-            </td>
+                        <div class="font-semibold text-gray-800">
+                            {{ $promo->title }}
+                        </div>
 
-            <td class="p-4">
+                    </td>
 
-                <form
-                    action="/admin/promo/{{ $promo->id }}"
-                    method="POST">
+                    <td class="p-5 text-gray-600">
 
-                    @csrf
-                    @method('DELETE')
+                        {{ \Carbon\Carbon::parse($promo->start_date)->format('d M Y') }}
 
-                    <button
-                        class="bg-red-500 text-white px-4 py-2 rounded">
+                        -
 
-                        Hapus
+                        {{ \Carbon\Carbon::parse($promo->end_date)->format('d M Y') }}
 
-                    </button>
+                    </td>
 
-                </form>
+                    <td class="p-5 text-center">
 
-            </td>
+                        @if(now()->between($promo->start_date, $promo->end_date))
 
-        </tr>
+                            <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">
+                                Aktif
+                            </span>
 
-        @endforeach
+                        @elseif(now()->lt($promo->start_date))
 
-    </tbody>
+                            <span class="bg-yellow-100 text-yellow-700 px-4 py-2 rounded-full text-sm font-semibold">
+                                Akan Datang
+                            </span>
 
-</table>
+                        @else
+
+                            <span class="bg-red-100 text-red-700 px-4 py-2 rounded-full text-sm font-semibold">
+                                Berakhir
+                            </span>
+
+                        @endif
+
+                    </td>
+
+                    <td class="p-5 text-center">
+
+                        <form
+                            action="/admin/promo/{{ $promo->id }}"
+                            method="POST"
+                            onsubmit="return confirm('Yakin ingin menghapus promo ini?')">
+
+                            @csrf
+                            @method('DELETE')
+
+                            <button
+                                class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl shadow transition">
+
+                                Hapus
+
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                @empty
+
+                <tr>
+
+                    <td colspan="4" class="text-center py-10 text-gray-500">
+
+                        Belum ada promo yang tersedia
+
+                    </td>
+
+                </tr>
+
+                @endforelse
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
 
 @endsection

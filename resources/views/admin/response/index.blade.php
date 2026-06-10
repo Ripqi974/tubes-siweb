@@ -2,77 +2,173 @@
 
 @section('content')
 
-<h1 class="text-5xl font-bold mb-10">
+<!-- Header -->
+<div class="flex justify-between items-center mb-10">
 
-    Customer Feedback
+    <div>
 
-</h1>
+        <h1 class="text-5xl font-bold text-green-900">
+            Customer Feedback
+        </h1>
 
-<div class="bg-white rounded-3xl shadow-xl p-10">
+        <p class="text-green-700 mt-2">
+            Kelola kritik, saran, dan masukan pelanggan cafe
+        </p>
 
-    <table class="w-full">
+    </div>
 
-        <thead>
+    <div class="bg-green-100 text-green-800 px-6 py-3 rounded-2xl font-semibold shadow">
 
-            <tr>
+        Total Feedback :
+        {{ $responses->count() }}
 
-                <th class="text-left py-4">
-                    Name
-                </th>
+    </div>
 
-                <th class="text-left py-4">
-                    Type
-                </th>
+</div>
 
-                <th class="text-left py-4">
-                    Menu
-                </th>
+<!-- Card Table -->
+<div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-green-100">
 
-                <th class="text-left py-4">
-                    Message
-                </th>
+    <!-- Header Table -->
+    <div class="bg-gradient-to-r from-green-700 to-emerald-600 p-6">
 
-            </tr>
+        <h2 class="text-2xl font-bold text-white">
+            Daftar Feedback Pelanggan
+        </h2>
 
-        </thead>
+    </div>
 
-        <tbody>
+    <div class="overflow-x-auto">
 
-            @foreach($responses as $response)
+        <table class="w-full">
 
-            <tr class="border-b">
+            <thead class="bg-green-50">
 
-                <td class="py-4">
+                <tr>
 
-                    {{ $response->name }}
+                    <th class="text-left p-5 font-bold text-green-900">
+                        Nama
+                    </th>
 
-                </td>
+                    <th class="text-left p-5 font-bold text-green-900">
+                        Jenis
+                    </th>
 
-                <td>
+                    <th class="text-left p-5 font-bold text-green-900">
+                        Menu
+                    </th>
 
-                    {{ $response->type }}
+                    <th class="text-left p-5 font-bold text-green-900">
+                        Pesan
+                    </th>
 
-                </td>
+                </tr>
 
-                <td>
+            </thead>
 
-                    {{ $response->menu_name }}
+            <tbody>
 
-                </td>
+                @forelse($responses as $response)
 
-                <td>
+                <tr class="border-b hover:bg-green-50 transition">
 
-                    {{ $response->message }}
+                    <td class="p-5 font-semibold text-gray-800">
 
-                </td>
+                        {{ $response->name }}
 
-            </tr>
+                    </td>
 
-            @endforeach
+                    <td class="p-5">
 
-        </tbody>
+                        @if(strtolower($response->type) == 'kritik')
 
-    </table>
+                            <span class="bg-red-100 text-red-700 px-4 py-2 rounded-full text-sm font-semibold">
+
+                                Kritik
+
+                            </span>
+
+                        @elseif(strtolower($response->type) == 'saran')
+
+                            <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">
+
+                                Saran
+
+                            </span>
+
+                        @else
+
+                            <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">
+
+                                {{ $response->type }}
+
+                            </span>
+
+                        @endif
+
+                    </td>
+
+                    <td class="p-5">
+
+                        @if($response->menu_name)
+
+                            <span class="bg-green-100 text-green-800 px-3 py-2 rounded-xl">
+
+                                {{ $response->menu_name }}
+
+                            </span>
+
+                        @else
+
+                            <span class="text-gray-400 italic">
+                                Tidak terkait menu
+                            </span>
+
+                        @endif
+
+                    </td>
+
+                    <td class="p-5 text-gray-700">
+
+                        {{ $response->message }}
+
+                    </td>
+
+                </tr>
+
+                @empty
+
+                <tr>
+
+                    <td colspan="4" class="p-10 text-center">
+
+                        <div class="flex flex-col items-center">
+
+                            <div class="text-6xl mb-3">
+                                💬
+                            </div>
+
+                            <h3 class="text-xl font-bold text-gray-600">
+                                Belum Ada Feedback
+                            </h3>
+
+                            <p class="text-gray-500 mt-2">
+                                Data feedback pelanggan akan muncul di sini.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                @endforelse
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 </div>
 

@@ -2,60 +2,122 @@
 
 @section('content')
 
-<section class="py-20 bg-gray-100">
+<!-- HERO -->
+<section class="relative bg-[#0f3d2e] py-28 overflow-hidden">
+
+    <!-- glow background -->
+    <div class="absolute -top-40 -left-40 w-[600px] h-[600px] bg-green-400/20 blur-3xl rounded-full"></div>
+    <div class="absolute bottom-0 right-0 w-[700px] h-[700px] bg-emerald-300/10 blur-3xl rounded-full"></div>
+
+    <div class="container mx-auto px-6 text-center relative z-10">
+
+        <span class="inline-block bg-white/10 text-white px-6 py-3 rounded-full backdrop-blur-md border border-white/10">
+            📍 Store Locator
+        </span>
+
+        <h1 class="text-5xl md:text-6xl font-bold text-white mt-8">
+            Find CafeMeet Near You
+        </h1>
+
+        <p class="text-green-100 text-lg md:text-xl max-w-2xl mx-auto mt-6">
+            Kunjungi cabang CafeMeet terdekat dan nikmati pengalaman kopi premium terbaik kami.
+        </p>
+
+    </div>
+</section>
+
+<!-- STORE LIST -->
+<section class="bg-[#f5fbf7] py-28">
 
     <div class="container mx-auto px-6">
 
-        <h1 class="text-5xl font-bold text-center mb-16">
+        @if($stores->count())
 
-            Find Our Store
-
-        </h1>
-
-        <div class="grid md:grid-cols-3 gap-8">
+        <div class="grid md:grid-cols-3 gap-10">
 
             @foreach($stores as $store)
 
-            <div class="bg-white p-8 rounded-3xl shadow-xl">
+            <div class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition duration-300 border border-green-50">
 
-                <h2 class="text-2xl font-bold mb-4">
+                <!-- IMAGE -->
+                <div class="relative overflow-hidden">
 
-                    {{ $store->store_name }}
+                    <img
+                        src="https://images.unsplash.com/photo-1554118811-1e0d58224f24"
+                        class="w-full h-56 object-cover group-hover:scale-110 transition duration-500">
 
-                </h2>
+                    <!-- badge -->
+                    <div class="absolute top-4 left-4 bg-green-600 text-white text-xs px-4 py-2 rounded-full shadow">
+                        CafeMeet Branch
+                    </div>
 
-                <p class="mb-3">
+                </div>
 
-                    📍 {{ $store->address }}
+                <!-- CONTENT -->
+                <div class="p-8">
 
-                </p>
+                    <h2 class="text-2xl font-bold text-gray-800 group-hover:text-green-700 transition">
+                        {{ $store->store_name }}
+                    </h2>
 
-                <p class="mb-3">
+                    <!-- INFO LIST -->
+                    <div class="mt-6 space-y-4 text-gray-600 text-sm">
 
-                    ☎ {{ $store->phone }}
+                        <div class="flex gap-3 items-start">
+                            <span class="text-green-600">📍</span>
+                            <span>{{ $store->address }}</span>
+                        </div>
 
-                </p>
+                        <div class="flex gap-3 items-center">
+                            <span class="text-green-600">☎</span>
+                            <span>{{ $store->phone }}</span>
+                        </div>
 
-                <p class="mb-5">
+                        <div class="flex gap-3 items-center">
+                            <span class="text-green-600">🕒</span>
+                            <span>{{ $store->open_hour }}</span>
+                        </div>
 
-                    🕒 {{ $store->open_hour }}
+                    </div>
 
-                </p>
+                    <!-- ACTION -->
+                    <div class="mt-8">
 
-                <a
-                    href="{{ $store->maps_link }}"
-                    target="_blank"
-                    class="bg-orange-500 text-white px-5 py-3 rounded-xl">
+                        <a href="{{ $store->maps_link }}" target="_blank"
+                           class="block text-center bg-green-600 hover:bg-green-700 text-white py-4 rounded-2xl font-semibold shadow-md transition">
 
-                    Open Maps
+                            Open in Google Maps
 
-                </a>
+                        </a>
+
+                    </div>
+
+                </div>
 
             </div>
 
             @endforeach
 
         </div>
+
+        @else
+
+        <!-- EMPTY STATE -->
+        <div class="bg-white/80 backdrop-blur-md border border-green-100 rounded-3xl shadow-sm p-20 text-center">
+
+            <div class="text-6xl mb-6">📍</div>
+
+            <h2 class="text-3xl font-bold text-gray-700 mb-3">
+                Store Belum Tersedia
+            </h2>
+
+            <p class="text-gray-500">
+                Saat ini belum ada cabang CafeMeet yang aktif.
+            </p>
+
+        </div>
+
+        @endif
 
     </div>
 

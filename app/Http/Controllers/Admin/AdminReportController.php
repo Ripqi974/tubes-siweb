@@ -3,27 +3,51 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 use App\Models\Order;
-use Barryvdh\DomPDF\Facade\Pdf;
+use App\Exports\SalesReportExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class AdminReportController extends Controller
 {
-    public function download()
+    public function index(Request $request)
     {
-        $orders = Order::latest()->get();
+        $query = Order::query();
 
-        $totalRevenue = Order::sum('total_price');
+        if ($request->filled('start_date') && $request->filled('end_date')) {
 
-        $pdf = Pdf::loadView(
-            'admin.report.pdf',
-            compact(
-                'orders',
-                'totalRevenue'
-            )
+            $query->whereBetween(
+                'created_at',
+                [
+                    $request->start_date . ' 00:00:00',
+                    $request->end_date . ' 23:59:59'
+                ]
+            );
+        }
+
+        $orders = $query
+            ->latest()
+            ->get();
+
+        $totalRevenue = $orders->sum('total_price');
+
+        return view(
+            'admin.reports.index',
+            [
+                'orders' => $orders,
+                'totalRevenue' => $totalRevenue
+            ]
         );
+    }
 
-        return $pdf->download(
-            'laporan-penjualan.pdf'
+    public function exportExcel(Request $request)
+    {
+        return Excel::download(
+            new SalesReportExport(
+                $request->start_date,
+                $request->end_date
+            ),
+            'laporan_penjualan_' . now()->format('Ymd_His') . '.xlsx'
         );
     }
 }

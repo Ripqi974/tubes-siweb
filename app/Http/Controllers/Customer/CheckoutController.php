@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use App\Models\Cart;
 use App\Models\Order;
 use App\Models\OrderItem;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\OrderPendingMail;
 
 class CheckoutController extends Controller
 {
@@ -25,6 +27,14 @@ class CheckoutController extends Controller
             return redirect('/cart')
                 ->with('error', 'Keranjang kosong');
         }
+        if (!session('table_number')) {
+
+    return redirect('/choose-table')
+        ->with(
+            'error',
+            'Silakan scan QR meja terlebih dahulu'
+        );
+}
 
         return view(
             'customer.checkout',
@@ -36,12 +46,12 @@ class CheckoutController extends Controller
     {
         $request->validate([
 
-            'customer_name' => 'required|string|max:255',
+    'customer_name' => 'required|string|max:255',
 
-            'phone' => 'required|string|max:20',
+    'customer_email' => 'required|email',
 
-            'payment_method' => 'required'
-        ]);
+    'payment_method' => 'required'
+]);
 
         $cart = Cart::with('items.menu')
             ->where(
@@ -67,24 +77,32 @@ class CheckoutController extends Controller
 
         $order = Order::create([
 
-            'customer_name' =>
-                $request->customer_name,
+    'invoice_number' =>
+        'INV-' . date('Ymd') . '-' . strtoupper(uniqid()),
 
-            'phone' =>
-                $request->phone,
+    'customer_name' =>
+        $request->customer_name,
 
-            'table_number' =>
-                session('table_number', 'Take Away'),
+    'customer_email' =>
+        $request->customer_email,
+        
+        'phone' => '-',
 
-            'total_price' =>
-                $total,
+    'table_number' =>
+        session('table_number', 'Take Away'),
 
-            'payment_method' =>
-                $request->payment_method,
+    'total_price' =>
+        $total,
 
-            'status' =>
-                'pending'
-        ]);
+    'payment_method' =>
+        $request->payment_method,
+
+    'status' =>
+        'pending',
+
+    'payment_status' =>
+        'pending'
+]);
 
         foreach ($cart->items as $item) {
 
@@ -106,11 +124,16 @@ class CheckoutController extends Controller
 
         $cart->items()->delete();
 
-        return redirect(
-            '/invoice/' . $order->id
-        )->with(
-            'success',
-            'Pesanan berhasil dibuat'
-        );
+Mail::to(
+    $order->customer_email
+)->send(
+    new OrderPendingMail($order)
+);
+
+session()->forget('table_number');
+
+return redirect(
+    '/invoice/'.$order->id
+);
     }
 }

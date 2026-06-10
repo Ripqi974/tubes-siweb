@@ -2,75 +2,175 @@
 
 @section('content')
 
-<h1 class="text-5xl font-bold mb-10">
+<div class="mb-10">
 
-    About Us Management
+    <h1 class="text-5xl font-extrabold text-green-800 mb-3">
 
-</h1>
+        About Us Management
+
+    </h1>
+
+    <p class="text-gray-600 text-lg">
+
+        Kelola informasi profil cafe, kontak, dan identitas bisnis Anda.
+
+    </p>
+
+</div>
 
 @if(session('success'))
 
-<div class="bg-green-100 p-4 rounded-xl mb-5">
+<div class="bg-green-100 border border-green-300 text-green-800 p-4 rounded-2xl mb-6 shadow-sm">
 
-    {{ session('success') }}
+    ✅ {{ session('success') }}
 
 </div>
 
 @endif
 
-<form
-    action="/admin/about"
-    method="POST"
-    enctype="multipart/form-data"
-    class="bg-white p-10 rounded-3xl shadow-xl">
+<div class="bg-gradient-to-br from-green-50 to-amber-50 rounded-3xl shadow-xl p-10">
 
-    @csrf
+    <form
+        action="/admin/about"
+        method="POST"
+        enctype="multipart/form-data">
 
-    <input
-        type="text"
-        name="cafe_name"
-        value="{{ $about->cafe_name ?? '' }}"
-        placeholder="Nama Cafe"
-        class="w-full border p-4 rounded-xl mb-5">
+        @csrf
 
-    <textarea
-        name="description"
-        class="w-full border p-4 rounded-xl mb-5"
-        rows="6">{{ $about->description ?? '' }}</textarea>
+        <!-- Nama Cafe -->
+        <div class="mb-6">
 
-    <input
-        type="text"
-        name="address"
-        value="{{ $about->address ?? '' }}"
-        placeholder="Alamat"
-        class="w-full border p-4 rounded-xl mb-5">
+            <label class="block text-green-800 font-semibold mb-2">
 
-    <input
-        type="text"
-        name="phone"
-        value="{{ $about->phone ?? '' }}"
-        placeholder="Nomor HP"
-        class="w-full border p-4 rounded-xl mb-5">
+                Nama Cafe
 
-    <input
-        type="email"
-        name="email"
-        value="{{ $about->email ?? '' }}"
-        placeholder="Email"
-        class="w-full border p-4 rounded-xl mb-5">
+            </label>
 
-    <input
-        type="file"
-        name="image"
-        class="mb-5">
+            <input
+                type="text"
+                name="cafe_name"
+                value="{{ $about->cafe_name ?? '' }}"
+                placeholder="Masukkan nama cafe"
+                class="w-full border border-green-200 focus:border-green-500 focus:ring-green-500 rounded-2xl px-5 py-4">
 
-    <button
-        class="bg-orange-500 text-white px-8 py-4 rounded-xl">
+        </div>
 
-        Simpan
+        <!-- Deskripsi -->
+        <div class="mb-6">
 
-    </button>
+            <label class="block text-green-800 font-semibold mb-2">
 
-</form>
+                Deskripsi Cafe
+
+            </label>
+
+            <textarea
+                name="description"
+                rows="6"
+                placeholder="Masukkan deskripsi cafe..."
+                class="w-full border border-green-200 focus:border-green-500 focus:ring-green-500 rounded-2xl px-5 py-4">{{ $about->description ?? '' }}</textarea>
+
+        </div>
+
+        <!-- Alamat -->
+        <div class="mb-6">
+
+            <label class="block text-green-800 font-semibold mb-2">
+
+                Alamat
+
+            </label>
+
+            <input
+                type="text"
+                name="address"
+                value="{{ $about->address ?? '' }}"
+                placeholder="Masukkan alamat cafe"
+                class="w-full border border-green-200 focus:border-green-500 focus:ring-green-500 rounded-2xl px-5 py-4">
+
+        </div>
+
+        <!-- Nomor HP -->
+        <div class="mb-6">
+
+            <label class="block text-green-800 font-semibold mb-2">
+
+                Nomor HP
+
+            </label>
+
+            <input
+                type="text"
+                name="phone"
+                value="{{ $about->phone ?? '' }}"
+                placeholder="08xxxxxxxxxx"
+                class="w-full border border-green-200 focus:border-green-500 focus:ring-green-500 rounded-2xl px-5 py-4">
+
+        </div>
+
+        <!-- Email -->
+        <div class="mb-6">
+
+            <label class="block text-green-800 font-semibold mb-2">
+
+                Email
+
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                value="{{ $about->email ?? '' }}"
+                placeholder="cafe@email.com"
+                class="w-full border border-green-200 focus:border-green-500 focus:ring-green-500 rounded-2xl px-5 py-4">
+
+        </div>
+
+        <!-- Upload Gambar -->
+        <div class="mb-8">
+
+            <label class="block text-green-800 font-semibold mb-2">
+
+                Foto Cafe
+
+            </label>
+
+            <input
+                type="file"
+                name="image"
+                class="w-full border border-green-200 rounded-2xl p-3 bg-white">
+
+        </div>
+
+        @if(!empty($about->image))
+
+        <div class="mb-8">
+
+            <p class="font-semibold text-green-800 mb-3">
+
+                Preview Gambar Saat Ini
+
+            </p>
+
+            <img
+                src="{{ asset('storage/'.$about->image) }}"
+                class="w-64 rounded-3xl shadow-lg">
+
+        </div>
+
+        @endif
+
+        <!-- Button -->
+        <button
+            type="submit"
+            class="bg-green-700 hover:bg-green-800 text-white font-semibold px-10 py-4 rounded-2xl shadow-lg transition duration-300">
+
+            💾 Simpan Perubahan
+
+        </button>
+
+    </form>
+
+</div>
 
 @endsection

@@ -8,12 +8,15 @@ class Order extends Model
 {
     protected $fillable = [
 
+        'invoice_number',
         'customer_name',
+        'customer_email',
         'phone',
         'table_number',
         'total_price',
         'payment_method',
-        'status'
+        'status',
+        'payment_status'
     ];
 
     public function items()

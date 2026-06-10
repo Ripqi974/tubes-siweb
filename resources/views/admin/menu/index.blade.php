@@ -6,102 +6,171 @@
 
     <div>
 
-        <h1 class="text-5xl font-bold text-gray-800 mb-3">
+        <h1 class="text-5xl font-bold text-green-900 mb-3">
             Manage Menu
         </h1>
 
-        <p class="text-gray-600">
-            Kelola menu cafe
+        <p class="text-green-700">
+            Kelola menu cafe dengan tampilan modern dan segar
         </p>
 
     </div>
 
     <a href="{{ route('menu.create') }}"
-        class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-4 rounded-xl">
+        class="bg-green-700 hover:bg-green-800 text-white px-6 py-4 rounded-2xl shadow-lg transition">
 
-        Add Menu
+        + Add Menu
 
     </a>
 
 </div>
 
-<div class="bg-white rounded-3xl shadow-xl p-10 overflow-x-auto">
+<div class="bg-gradient-to-r from-green-700 to-emerald-600 rounded-3xl p-8 text-white shadow-xl mb-8">
 
-    <table class="w-full">
+    <h2 class="text-3xl font-bold mb-2">
+        Menu Management
+    </h2>
 
-        <thead>
+    <p class="text-green-100">
+        Tambah, edit, dan kelola seluruh menu cafe dengan mudah.
+    </p>
 
-            <tr class="border-b">
+</div>
 
-                <th class="text-left py-4">Image</th>
-                <th class="text-left py-4">Name</th>
-                <th class="text-left py-4">Category</th>
-                <th class="text-left py-4">Price</th>
-                <th class="text-left py-4">Action</th>
+<div class="bg-white rounded-3xl shadow-xl overflow-hidden">
 
-            </tr>
+    <div class="bg-green-50 px-8 py-6 border-b">
 
-        </thead>
+        <h2 class="text-2xl font-bold text-green-900">
+            Daftar Menu Cafe
+        </h2>
 
-        <tbody>
+    </div>
 
-            @foreach($menus as $menu)
+    <div class="overflow-x-auto">
 
-            <tr class="border-b">
+        <table class="w-full">
 
-                <td class="py-5">
+            <thead>
 
-                    <img src="{{ asset('storage/' . $menu->image) }}"
-                        class="w-20 h-20 object-cover rounded-xl">
+                <tr class="bg-green-100 text-green-900">
 
-                </td>
+                    <th class="text-left py-5 px-6">
+                        Image
+                    </th>
 
-                <td>
-                    {{ $menu->name }}
-                </td>
+                    <th class="text-left py-5 px-6">
+                        Menu Name
+                    </th>
 
-                <td>
-                    {{ $menu->category->name }}
-                </td>
+                    <th class="text-left py-5 px-6">
+                        Category
+                    </th>
 
-                <td>
-                    Rp {{ number_format($menu->price) }}
-                </td>
+                    <th class="text-left py-5 px-6">
+                        Price
+                    </th>
 
-                <td class="space-x-3">
+                    <th class="text-center py-5 px-6">
+                        Action
+                    </th>
 
-                    <a href="{{ route('menu.edit', $menu->id) }}"
-                        class="bg-blue-500 text-white px-4 py-2 rounded-lg">
+                </tr>
 
-                        Edit
+            </thead>
 
-                    </a>
+            <tbody>
 
-                    <form action="{{ route('menu.destroy', $menu->id) }}"
-                        method="POST"
-                        class="inline">
+                @foreach($menus as $menu)
 
-                        @csrf
-                        @method('DELETE')
+                <tr class="border-b hover:bg-green-50 transition">
 
-                        <button
-                            class="bg-red-500 text-white px-4 py-2 rounded-lg">
+                    <td class="px-6 py-5">
 
-                            Delete
+                        <img
+                            src="{{ asset('storage/' . $menu->image) }}"
+                            class="w-24 h-24 object-cover rounded-2xl shadow">
 
-                        </button>
+                    </td>
 
-                    </form>
+                    <td class="px-6 py-5">
 
-                </td>
+                        <div class="font-bold text-gray-800 text-lg">
 
-            </tr>
+                            {{ $menu->name }}
 
-            @endforeach
+                        </div>
 
-        </tbody>
+                        <div class="text-sm text-gray-500">
 
-    </table>
+                            {{ Str::limit($menu->description, 50) }}
+
+                        </div>
+
+                    </td>
+
+                    <td class="px-6 py-5">
+
+                        <span class="bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-semibold">
+
+                            {{ $menu->category->name }}
+
+                        </span>
+
+                    </td>
+
+                    <td class="px-6 py-5">
+
+                        <span class="font-bold text-green-700 text-lg">
+
+                            Rp {{ number_format($menu->price) }}
+
+                        </span>
+
+                    </td>
+
+                    <td class="px-6 py-5 text-center">
+
+                        <div class="flex justify-center gap-3">
+
+                            <a href="{{ route('menu.edit', $menu->id) }}"
+                                class="bg-green-700 hover:bg-green-800 text-white px-5 py-2 rounded-xl shadow">
+
+                                Edit
+
+                            </a>
+
+                            <form
+                                action="{{ route('menu.destroy', $menu->id) }}"
+                                method="POST"
+                                class="inline">
+
+                                @csrf
+                                @method('DELETE')
+
+                                <button
+                                    onclick="return confirm('Yakin ingin menghapus menu ini?')"
+                                    class="bg-red-500 hover:bg-red-600 text-white px-5 py-2 rounded-xl shadow">
+
+                                    Delete
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                @endforeach
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 </div>
 

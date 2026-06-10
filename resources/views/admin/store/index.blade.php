@@ -2,91 +2,164 @@
 
 @section('content')
 
-<div class="flex justify-between mb-10">
+<div class="flex justify-between items-center mb-10">
 
-    <h1 class="text-5xl font-bold">
+    <div>
 
-        Store Management
+        <h1 class="text-5xl font-bold text-green-900">
+            Store Management
+        </h1>
 
-    </h1>
+        <p class="text-green-700 mt-2">
+            Kelola cabang dan informasi toko cafe
+        </p>
+
+    </div>
 
     <a href="/admin/store/create"
-        class="bg-orange-500 text-white px-6 py-3 rounded-xl">
+        class="bg-green-600 hover:bg-green-700 text-white px-6 py-4 rounded-2xl shadow-lg transition">
 
-        Add Store
+        + Add Store
 
     </a>
 
 </div>
 
-<table class="w-full bg-white rounded-3xl shadow-xl">
+<div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-green-100">
 
-    <thead>
+    <div class="bg-gradient-to-r from-green-600 to-emerald-500 px-8 py-5">
 
-        <tr>
+        <h2 class="text-2xl font-bold text-white">
+            Daftar Cabang Cafe
+        </h2>
 
-            <th class="p-4">Store</th>
+    </div>
 
-            <th class="p-4">Phone</th>
+    <div class="overflow-x-auto">
 
-            <th class="p-4">Hours</th>
+        <table class="w-full">
 
-            <th class="p-4">Action</th>
+            <thead class="bg-green-50">
 
-        </tr>
+                <tr>
 
-    </thead>
+                    <th class="p-5 text-left text-green-900 font-bold">
+                        Store Name
+                    </th>
 
-    <tbody>
+                    <th class="p-5 text-left text-green-900 font-bold">
+                        Phone
+                    </th>
 
-        @foreach($stores as $store)
+                    <th class="p-5 text-left text-green-900 font-bold">
+                        Open Hours
+                    </th>
 
-        <tr class="border-b">
+                    <th class="p-5 text-center text-green-900 font-bold">
+                        Action
+                    </th>
 
-            <td class="p-4">
+                </tr>
 
-                {{ $store->store_name }}
+            </thead>
 
-            </td>
+            <tbody>
 
-            <td class="p-4">
+                @forelse($stores as $store)
 
-                {{ $store->phone }}
+                <tr class="border-b border-green-100 hover:bg-green-50 transition">
 
-            </td>
+                    <td class="p-5">
 
-            <td class="p-4">
+                        <div class="flex items-center gap-3">
 
-                {{ $store->open_hour }}
+                            <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
 
-            </td>
+                                🏪
 
-            <td class="p-4">
+                            </div>
 
-                <form
-                    action="/admin/store/{{ $store->id }}"
-                    method="POST">
+                            <span class="font-semibold text-gray-800">
 
-                    @csrf
-                    @method('DELETE')
+                                {{ $store->store_name }}
 
-                    <button
-                        class="bg-red-500 text-white px-4 py-2 rounded">
+                            </span>
 
-                        Delete
+                        </div>
 
-                    </button>
+                    </td>
 
-                </form>
+                    <td class="p-5 text-gray-700">
 
-            </td>
+                        {{ $store->phone }}
 
-        </tr>
+                    </td>
 
-        @endforeach
+                    <td class="p-5">
 
-    </tbody>
+                        <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">
 
-</table>
+                            {{ $store->open_hour }}
+
+                        </span>
+
+                    </td>
+
+                    <td class="p-5 text-center">
+
+                        <form
+                            action="/admin/store/{{ $store->id }}"
+                            method="POST"
+                            onsubmit="return confirm('Yakin ingin menghapus data store ini?')">
+
+                            @csrf
+                            @method('DELETE')
+
+                            <button
+                                class="bg-red-500 hover:bg-red-600 text-white px-5 py-2 rounded-xl shadow transition">
+
+                                Delete
+
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                @empty
+
+                <tr>
+
+                    <td colspan="4" class="text-center py-12">
+
+                        <div class="flex flex-col items-center">
+
+                            <div class="text-6xl mb-4">
+                                🏪
+                            </div>
+
+                            <p class="text-gray-500 text-lg">
+
+                                Belum ada data store
+
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                @endforelse
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
 
 @endsection

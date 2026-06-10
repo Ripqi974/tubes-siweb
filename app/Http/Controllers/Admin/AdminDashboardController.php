@@ -24,20 +24,65 @@ class AdminDashboardController extends Controller
 
         $totalPromo = Promo::count();
 
-        $totalRevenue = Order::sum('total_price');
+        $totalRevenue = Order::where(
+            'payment_status',
+            'paid'
+        )->sum('total_price');
 
-        $sales = Order::select(
-                DB::raw('MONTH(created_at) as month'),
-                DB::raw('SUM(total_price) as total')
-            )
-            ->groupBy('month')
-            ->orderBy('month')
-            ->get();
+        $todayRevenue = Order::where(
+            'payment_status',
+            'paid'
+        )
+        ->whereDate(
+            'created_at',
+            today()
+        )
+        ->sum('total_price');
+
+        $monthRevenue = Order::where(
+            'payment_status',
+            'paid'
+        )
+        ->whereMonth(
+            'created_at',
+            now()->month
+        )
+        ->whereYear(
+            'created_at',
+            now()->year
+        )
+        ->sum('total_price');
 
         $pendingOrders = Order::where(
             'status',
             'pending'
         )->count();
+
+        $paidOrders = Order::where(
+            'payment_status',
+            'paid'
+        )->count();
+
+        $unpaidOrders = Order::where(
+            'payment_status',
+            'pending'
+        )->count();
+
+        $sales = Order::select(
+                DB::raw('MONTH(created_at) as month'),
+                DB::raw('SUM(total_price) as total')
+            )
+            ->where(
+                'payment_status',
+                'paid'
+            )
+            ->groupBy('month')
+            ->orderBy('month')
+            ->get();
+
+        $latestOrders = Order::latest()
+            ->take(10)
+            ->get();
 
         return view(
             'admin.dashboard',
@@ -48,8 +93,13 @@ class AdminDashboardController extends Controller
                 'totalResponse',
                 'totalPromo',
                 'totalRevenue',
+                'todayRevenue',
+                'monthRevenue',
+                'pendingOrders',
+                'paidOrders',
+                'unpaidOrders',
                 'sales',
-                'pendingOrders'
+                'latestOrders'
             )
         );
     }

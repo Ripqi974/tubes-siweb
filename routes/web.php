@@ -28,16 +28,17 @@ use App\Http\Controllers\Customer\InvoiceController;
 |--------------------------------------------------------------------------
 */
 
-use App\Http\Controllers\Admin\AdminReportController;
 use App\Http\Controllers\Admin\AdminDashboardController;
-use App\Http\Controllers\Admin\AdminTableController;
-use App\Http\Controllers\Admin\AdminStoreController;
-use App\Http\Controllers\Admin\AdminAboutController;
-use App\Http\Controllers\Admin\AdminReservasiController;
 use App\Http\Controllers\Admin\AdminMenuController;
 use App\Http\Controllers\Admin\AdminOrderController;
-use App\Http\Controllers\Admin\AdminPromoController;
+use App\Http\Controllers\Admin\AdminReservasiController;
 use App\Http\Controllers\Admin\AdminResponseController;
+use App\Http\Controllers\Admin\AdminPromoController;
+use App\Http\Controllers\Admin\AdminAboutController;
+use App\Http\Controllers\Admin\AdminStoreController;
+use App\Http\Controllers\Admin\AdminTableController;
+use App\Http\Controllers\Admin\AdminReportController;
+use App\Http\Controllers\Admin\AdminUserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -46,136 +47,39 @@ use App\Http\Controllers\Admin\AdminResponseController;
 */
 
 Route::get('/', [HomeController::class, 'landing']);
-
 Route::get('/home', [HomeController::class, 'home']);
 
 Route::get('/menu', [MenuController::class, 'index']);
 
 Route::get('/cart', [CartController::class, 'index']);
+Route::post('/cart/add/{id}', [CartController::class, 'add']);
+Route::delete('/cart/remove/{id}', [CartController::class, 'remove']);
 
-Route::post(
-    '/cart/add/{id}',
-    [CartController::class, 'add']
-);
+Route::get('/checkout', [CheckoutController::class, 'index']);
+Route::post('/checkout', [CheckoutController::class, 'store']);
 
-Route::delete(
-    '/cart/remove/{id}',
-    [CartController::class, 'remove']
-);
+Route::get('/choose-table', function () {
+    return view('customer.choose-table');
+});
 
-/*
-|--------------------------------------------------------------------------
-| Checkout
-|--------------------------------------------------------------------------
-*/
+Route::get('/scan/{table}', [TableController::class, 'scan']);
+Route::get('/change-table', [TableController::class, 'reset']);
 
-Route::get(
-    '/checkout',
-    [CheckoutController::class, 'index']
-);
+Route::get('/reservasi', [ReservasiController::class, 'index']);
+Route::post('/reservasi', [ReservasiController::class, 'store']);
 
-Route::post(
-    '/checkout',
-    [CheckoutController::class, 'store']
-);
+Route::get('/response', [ResponseController::class, 'index']);
+Route::post('/response', [ResponseController::class, 'store']);
 
-/*
-|--------------------------------------------------------------------------
-| Reservasi
-|--------------------------------------------------------------------------
-*/
+Route::get('/promo', [PromoController::class, 'index']);
 
-Route::get(
-    '/reservasi',
-    [ReservasiController::class, 'index']
-);
+Route::get('/about', [AboutController::class, 'index']);
 
-Route::post(
-    '/reservasi',
-    [ReservasiController::class, 'store']
-);
+Route::get('/store', [StoreController::class, 'index']);
 
-/*
-|--------------------------------------------------------------------------
-| Response
-|--------------------------------------------------------------------------
-*/
+Route::get('/menu/download/pdf', [MenuPdfController::class, 'download']);
 
-Route::get(
-    '/response',
-    [ResponseController::class, 'index']
-);
-
-Route::post(
-    '/response',
-    [ResponseController::class, 'store']
-);
-
-/*
-|--------------------------------------------------------------------------
-| Promo
-|--------------------------------------------------------------------------
-*/
-
-Route::get(
-    '/promo',
-    [PromoController::class, 'index']
-);
-
-/*
-|--------------------------------------------------------------------------
-| About
-|--------------------------------------------------------------------------
-*/
-
-Route::get(
-    '/about',
-    [AboutController::class, 'index']
-);
-
-/*
-|--------------------------------------------------------------------------
-| Store
-|--------------------------------------------------------------------------
-*/
-
-Route::get(
-    '/store',
-    [StoreController::class, 'index']
-);
-
-/*
-|--------------------------------------------------------------------------
-| QR Table
-|--------------------------------------------------------------------------
-*/
-
-Route::get(
-    '/scan/{table}',
-    [TableController::class, 'scan']
-);
-
-/*
-|--------------------------------------------------------------------------
-| PDF Menu
-|--------------------------------------------------------------------------
-*/
-
-Route::get(
-    '/menu/download/pdf',
-    [MenuPdfController::class, 'download']
-);
-
-/*
-|--------------------------------------------------------------------------
-| Invoice
-|--------------------------------------------------------------------------
-*/
-
-Route::get(
-    '/invoice/{id}',
-    [InvoiceController::class, 'download']
-);
+Route::get('/invoice/{id}', [InvoiceController::class, 'download']);
 
 /*
 |--------------------------------------------------------------------------
@@ -183,174 +87,198 @@ Route::get(
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['auth'])
-    ->prefix('admin')
-    ->group(function () {
+Route::middleware([
+    'auth',
+    'verified'
+])
+->prefix('admin')
+->group(function () {
 
-        /*
-        |--------------------------------------------------------------------------
-        | Dashboard
-        |--------------------------------------------------------------------------
-        */
+    /*
+    |--------------------------------------------------------------------------
+    | Dashboard
+    |--------------------------------------------------------------------------
+    */
 
-        Route::get(
-            '/dashboard',
-            [AdminDashboardController::class, 'index']
-        )->name('dashboard');
+    Route::get(
+        '/dashboard',
+        [AdminDashboardController::class, 'index']
+    )->name('dashboard');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Menu
-        |--------------------------------------------------------------------------
-        */
+    /*
+    |--------------------------------------------------------------------------
+    | Users
+    |--------------------------------------------------------------------------
+    */
 
-        Route::resource(
-            '/menu',
-            AdminMenuController::class
-        );
+    Route::resource(
+        'users',
+        AdminUserController::class
+    );
 
-        /*
-        |--------------------------------------------------------------------------
-        | Orders
-        |--------------------------------------------------------------------------
-        */
+    /*
+    |--------------------------------------------------------------------------
+    | Menu
+    |--------------------------------------------------------------------------
+    */
 
-        Route::get(
-            '/orders',
-            [AdminOrderController::class, 'index']
-        );
+    Route::resource(
+        'menu',
+        AdminMenuController::class
+    );
 
-        Route::put(
-            '/orders/{id}/status',
-            [AdminOrderController::class, 'updateStatus']
-        );
+    /*
+    |--------------------------------------------------------------------------
+    | Orders
+    |--------------------------------------------------------------------------
+    */
 
-        /*
-        |--------------------------------------------------------------------------
-        | Reservasi
-        |--------------------------------------------------------------------------
-        */
+    Route::get(
+        '/orders',
+        [AdminOrderController::class, 'index']
+    );
 
-        Route::get(
-            '/reservasi',
-            [AdminReservasiController::class, 'index']
-        );
+    Route::put(
+        '/orders/{id}/status',
+        [AdminOrderController::class, 'updateStatus']
+    );
 
-        Route::put(
-            '/reservasi/{id}',
-            [AdminReservasiController::class, 'update']
-        );
+    /*
+    |--------------------------------------------------------------------------
+    | Reservasi
+    |--------------------------------------------------------------------------
+    */
 
-        /*
-        |--------------------------------------------------------------------------
-        | Response
-        |--------------------------------------------------------------------------
-        */
+    Route::get(
+        '/reservasi',
+        [AdminReservasiController::class, 'index']
+    );
 
-        Route::get(
-            '/response',
-            [AdminResponseController::class, 'index']
-        );
+    Route::put(
+        '/reservasi/{id}',
+        [AdminReservasiController::class, 'update']
+    );
 
-        /*
-        |--------------------------------------------------------------------------
-        | Promo
-        |--------------------------------------------------------------------------
-        */
+    /*
+    |--------------------------------------------------------------------------
+    | Response
+    |--------------------------------------------------------------------------
+    */
 
-        Route::get(
-            '/promo',
-            [AdminPromoController::class, 'index']
-        );
+    Route::get(
+        '/response',
+        [AdminResponseController::class, 'index']
+    );
 
-        Route::get(
-            '/promo/create',
-            [AdminPromoController::class, 'create']
-        );
+    /*
+    |--------------------------------------------------------------------------
+    | Promo
+    |--------------------------------------------------------------------------
+    */
 
-        Route::post(
-            '/promo',
-            [AdminPromoController::class, 'store']
-        );
+    Route::get(
+        '/promo',
+        [AdminPromoController::class, 'index']
+    );
 
-        Route::delete(
-            '/promo/{id}',
-            [AdminPromoController::class, 'destroy']
-        );
+    Route::get(
+        '/promo/create',
+        [AdminPromoController::class, 'create']
+    );
 
-        /*
-        |--------------------------------------------------------------------------
-        | About
-        |--------------------------------------------------------------------------
-        */
+    Route::post(
+        '/promo',
+        [AdminPromoController::class, 'store']
+    );
 
-        Route::get(
-            '/about',
-            [AdminAboutController::class, 'index']
-        );
+    Route::delete(
+        '/promo/{id}',
+        [AdminPromoController::class, 'destroy']
+    );
 
-        Route::post(
-            '/about',
-            [AdminAboutController::class, 'update']
-        );
+    /*
+    |--------------------------------------------------------------------------
+    | About
+    |--------------------------------------------------------------------------
+    */
 
-        /*
-        |--------------------------------------------------------------------------
-        | Store
-        |--------------------------------------------------------------------------
-        */
+    Route::get(
+        '/about',
+        [AdminAboutController::class, 'index']
+    );
 
-        Route::get(
-            '/store',
-            [AdminStoreController::class, 'index']
-        );
+    Route::post(
+        '/about',
+        [AdminAboutController::class, 'update']
+    );
 
-        Route::get(
-            '/store/create',
-            [AdminStoreController::class, 'create']
-        );
+    /*
+    |--------------------------------------------------------------------------
+    | Store
+    |--------------------------------------------------------------------------
+    */
 
-        Route::post(
-            '/store',
-            [AdminStoreController::class, 'store']
-        );
+    Route::get(
+        '/store',
+        [AdminStoreController::class, 'index']
+    );
 
-        Route::delete(
-            '/store/{id}',
-            [AdminStoreController::class, 'destroy']
-        );
+    Route::get(
+        '/store/create',
+        [AdminStoreController::class, 'create']
+    );
 
-        /*
-        |--------------------------------------------------------------------------
-        | QR Table
-        |--------------------------------------------------------------------------
-        */
+    Route::post(
+        '/store',
+        [AdminStoreController::class, 'store']
+    );
 
-        Route::get(
-            '/table',
-            [AdminTableController::class, 'index']
-        );
+    Route::delete(
+        '/store/{id}',
+        [AdminStoreController::class, 'destroy']
+    );
 
-        Route::post(
-            '/table/generate',
-            [AdminTableController::class, 'generate']
-        );
+    /*
+    |--------------------------------------------------------------------------
+    | QR Table
+    |--------------------------------------------------------------------------
+    */
 
-        /*
-        |--------------------------------------------------------------------------
-        | Report PDF
-        |--------------------------------------------------------------------------
-        */
+    Route::get(
+        '/table',
+        [AdminTableController::class, 'index']
+    );
 
-        Route::get(
-            '/report/pdf',
-            [AdminReportController::class, 'download']
-        );
-    });
+    Route::post(
+        '/table/generate',
+        [AdminTableController::class, 'generate']
+    );
+
+    /*
+    |--------------------------------------------------------------------------
+    | REPORTS
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get(
+        '/reports',
+        [AdminReportController::class, 'index']
+    )->name('admin.reports');
+
+    Route::get(
+        '/reports/excel',
+        [AdminReportController::class, 'exportExcel']
+    )->name('admin.reports.excel');
+
+    Route::get(
+        '/reports/pdf',
+        [AdminReportController::class, 'exportPdf']
+    )->name('admin.reports.pdf');
+});
 
 /*
 |--------------------------------------------------------------------------
-| PROFILE ROUTES
+| PROFILE
 |--------------------------------------------------------------------------
 */
 
@@ -372,4 +300,4 @@ Route::middleware('auth')->group(function () {
     )->name('profile.destroy');
 });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';
